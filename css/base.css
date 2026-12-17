@@ -26,7 +26,7 @@
 
   --status-confirmed: #C9492C;
   --status-none: #666;
-  --status-unknown: #1B5E20;
+  --status-alert: #B26A00;
 
   --font-serif: "Zen Old Mincho", "Noto Serif JP", "Yu Mincho", serif; /* 地図の中だけで使う */
   --font-sans: メイリオ, Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", sans-serif;
@@ -120,6 +120,8 @@ main { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--page-pad); }
 .today__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .today__line { margin: 6px 0 0; }
 .today__line strong { color: var(--k-green); }
+.today__notes { margin: 6px 0 0; padding-left: 1.2em; color: var(--k-muted, #555); }
+.today__notes li { margin: 2px 0; }
 .today__meta { margin: 8px 0 0; font-size: 12px; color: var(--k-muted); }
 
 /* 確度の札。色だけでなく、アイコンと文字・線種で区別する */
@@ -130,8 +132,11 @@ main { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--page-pad); }
 }
 .status-badge--confirmed { color: var(--status-confirmed); }
 .status-badge--none { color: var(--status-none); }
-.status-badge--unknown { color: var(--status-unknown); border-style: dashed; }
+.status-badge--alert { color: var(--status-alert); border-style: dashed; }
 .status-badge--small { font-size: 12px; padding: 4px 8px 4px 6px; border-width: 1.5px; }
+/* 今日の9000形の確度は、ひと目で分かるように大きく */
+.today .status-badge { font-size: 22px; padding: 9px 16px 9px 12px; gap: 6px; border-width: 2.5px; }
+.today .status-badge .icon { width: 24px; height: 24px; }
 
 .running-pill {
   display: inline-flex; align-items: center; gap: 6px; font-size: 13px;

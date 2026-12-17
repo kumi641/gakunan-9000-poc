@@ -4,7 +4,7 @@ import {
 } from './core.js';
 import { statusBadge, spriteURL, showToast } from './sections.js';
 import {
-  EVENT_TITLE, UNCONFIRMED_PREFIX, TOAST_MESSAGE, ADD_TARGETS,
+  EVENT_TITLE, TOAST_MESSAGE, ADD_TARGETS,
 } from './calendar.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1221,7 +1221,8 @@ export function init(root, ctx) {
 
     let text = '';
     if (!hasTrackRuns) {
-      text = dayInfo.status === 'confirmed' ? '特別ダイヤのため位置は表示しません' : '本日は位置を表示できる運行がありません';
+      if (dayInfo.status === 'alert') text = '遅れなどのため位置は表示しません';
+      else text = dayInfo.status === 'confirmed' ? '特別ダイヤのため位置は表示しません' : '本日は9000形の運行予定はありません';
     } else if (!state) {
       const next = runs.find((r) => r.stops && r.dep > now.minutes);
       text = next ? `いまは走行していません（次は ${toHHMM(next.dep)} ${STATION_NAME[next.from]}発）` : '本日の運行は終了しました';
@@ -1322,6 +1323,8 @@ export function init(root, ctx) {
   });
   panel.addEventListener('click', (e) => {
     if (e.target.closest('.railmap__panel-close')) { closePanel(); return; }
+    const spotLink = e.target.closest('[data-spot-open]');
+    if (spotLink) { ctx.bus.emit('spot:select', { id: spotLink.dataset.spotOpen }); return; }
     const stationId = panel.querySelector('[data-fare]')?.dataset.station;
     const depBtn = e.target.closest('[data-dep]');
     if (depBtn && stationId) {
@@ -1451,10 +1454,9 @@ export function init(root, ctx) {
     // カレンダーに追加（見た目だけ。登録はしない）
     let addHTML = '';
     if (hasTimes && !events.length) {
-      const prefix = dayInfo?.status === 'confirmed' ? '' : UNCONFIRMED_PREFIX;
       const summary = pick ? `
         <dl class="panel__dl dep-add__summary">
-          <dt>予定名</dt><dd>${escapeHTML(`${prefix}${EVENT_TITLE}`)}</dd>
+          <dt>予定名</dt><dd>${escapeHTML(EVENT_TITLE)}</dd>
           <dt>日付</dt><dd>${escapeHTML(today ?? '')}</dd>
           <dt>発車</dt><dd>${escapeHTML(`${toHHMM(pick.min)} ${st.name}駅発 ${STATION_NAME[pick.dest]}行き`)}</dd>
         </dl>` : '<p class="muted dep-add__help">上の発車時刻を押すと、その時刻でカレンダーに追加できます</p>';
@@ -1471,7 +1473,7 @@ export function init(root, ctx) {
       <p class="panel__label">本日この駅を出る9000形（発車時刻）</p>
       ${list}
       ${addHTML}
-      ${near.length ? `<p class="panel__label">近くの見どころ</p><p>${near.map((s) => escapeHTML(s.name)).join('、')}</p>` : ''}
+      ${near.length ? `<p class="panel__label">近くの見どころ</p><ul class="panel__spots">${near.map((s) => `<li><button type="button" class="panel__spot-link" data-spot-open="${escapeHTML(s.id)}">${icon('icon-spot')}${escapeHTML(s.name)}</button></li>`).join('')}</ul>` : ''}
       <p class="panel__label">運賃を調べる</p>
       <div class="panel__actions">
         <button type="button" class="btn" data-fare="from" data-station="${escapeHTML(id)}">ここから乗る</button>

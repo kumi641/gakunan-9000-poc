@@ -390,3 +390,13 @@ body.has-full-map { overflow: hidden; }
 }
 .dep-add__item { width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; background: transparent; border: 0; border-radius: 4px; cursor: pointer; font-weight: 700; color: var(--c-teal); }
 .dep-add__item:hover { background: #F5EFE2; }
+
+/* 駅のパネル：近くの見どころ（押すと説明を開く） */
+.panel__spots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.panel__spot-link {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px;
+  font: inherit; font-weight: 700; color: var(--c-teal); background: #fff;
+  border: 1px solid var(--c-rule); border-radius: 18px; cursor: pointer;
+}
+.panel__spot-link .icon { width: 16px; height: 16px; }
+.panel__spot-link:hover { border-color: var(--c-teal); }

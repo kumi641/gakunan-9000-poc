@@ -16,9 +16,9 @@ export const STATIONS = [
 export const STATION_NAME = Object.fromEntries(STATIONS.map((s) => [s.id, s.name]));
 
 export const STATUS = {
-  confirmed: { label: '確定', long: '9000形の運用が確定しています', icon: 'icon-confirmed' },
-  none: { label: '予定なし', long: '9000形の運用予定はありません', icon: 'icon-none' },
-  unknown: { label: '情報未確認', long: '9000形の運用情報を確認できていません', icon: 'icon-unknown' },
+  confirmed: { label: '運行', long: '9000形が運行します', icon: 'icon-confirmed' },
+  none: { label: '予定なし', long: '9000形の運行予定はありません', icon: 'icon-none' },
+  alert: { label: '遅延・確認中', long: '遅れなどが出ています。公式の運行情報をご確認ください', icon: 'icon-unknown' },
 };
 
 export const TIME_SLOTS = [
@@ -102,9 +102,18 @@ export function isHolidayDiagram(dateStr, timetable) {
   return Boolean(timetable?.holidayDates?.includes(dateStr));
 }
 
+// 発表用（?present）では、開いた日の9000形を「運行」として扱い、時刻表どおりに走らせる
+const isPresentDay = (dateStr) => Boolean(PRESENT) && nowJST().date === dateStr;
+
 export function getDayInfo(dateStr, operations) {
-  const day = operations?.days?.find((d) => d.date === dateStr);
-  return day ?? { date: dateStr, status: 'unknown', title: '', note: '', services: [] };
+  const day = operations?.days?.find((d) => d.date === dateStr)
+    ?? { date: dateStr, status: 'confirmed', title: '', notes: [], services: [] };
+  return isPresentDay(dateStr) ? { ...day, status: 'confirmed' } : day;
+}
+
+// その日の補足（短い文の並び）。文字列以外は捨てる
+export function dayNotes(day) {
+  return Array.isArray(day?.notes) ? day.notes.filter((n) => typeof n === 'string' && n.trim()) : [];
 }
 
 // 時刻表の1本を、地図や一覧で使う「運行」の形にする
@@ -175,7 +184,7 @@ function assumedRuns(dateStr, data) {
   return chains.flat();
 }
 
-// その日の9000形の運行一覧。isAssumed の運行は時刻表から想定したもの。
+// その日の9000形の運行一覧。運行の日は、時刻表から想定した便を入れる
 export function getRuns(dateStr, data) {
   const day = getDayInfo(dateStr, data.operations);
   const runs = (day.services ?? []).map((s) => ({
@@ -190,11 +199,13 @@ export function getRuns(dateStr, data) {
     kind: s.kind,
     name: s.name,
     reservation: s.reservation ?? '',
-    isAssumed: false,
   }));
-  if (day.status === 'unknown') {
+  if (day.status === 'confirmed') {
+    // イベント列車がある日は、その発車より前に終わる便だけにする（同じ編成なので、つじつまを合わせる）
+    const eventStart = Math.min(...runs.map((r) => r.dep));
     assumedRuns(dateStr, data)
-      .forEach((r) => runs.push({ ...r, kind: 'regular', name: '定期列車', reservation: '', isAssumed: true }));
+      .filter((r) => r.arr + MIN_TURNAROUND <= eventStart)
+      .forEach((r) => runs.push({ ...r, kind: 'regular', name: '定期列車', reservation: '' }));
   }
   return runs.sort((a, b) => a.dep - b.dep).map((r, i) => ({ ...r, index: i + 1 }));
 }

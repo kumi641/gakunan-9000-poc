@@ -37,7 +37,7 @@
 .cal-mark--confirmed { background: var(--status-confirmed); color: #fff; border-radius: 50%; }
 .cal-mark--confirmed .icon { width: 14px; height: 14px; vertical-align: 0; }
 .cal-mark--none::before { content: ""; width: 16px; height: 3px; background: var(--status-none); border-radius: 1px; }
-.cal-mark--unknown::before { content: ""; width: 14px; height: 14px; box-sizing: border-box; border: 2px dotted var(--status-unknown); border-radius: 50%; }
+.cal-mark--alert { width: 18px; height: 18px; background: var(--status-alert); color: #fff; border-radius: 50%; font-size: 13px; font-weight: 700; line-height: 1; }
 
 .cal__legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 4px 0; padding: 0; font-size: 0.85rem; }
 .cal__legend li { display: inline-flex; align-items: center; gap: 6px; }

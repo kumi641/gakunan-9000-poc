@@ -1,7 +1,7 @@
 // 運行カレンダー。月表示・日ごとの詳細パネル・「カレンダーに追加」の見た目（登録処理は未実装）。
 import {
   STATION_NAME, STATUS, TIME_SLOTS, parseDate, formatDate, toHHMM,
-  getDayInfo, getRuns, runsInSlot, escapeHTML, icon,
+  getDayInfo, getRuns, runsInSlot, dayNotes, escapeHTML, icon,
 } from './core.js';
 import { statusBadge } from './sections.js';
 
@@ -13,7 +13,6 @@ const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 const SHEET_QUERY = '(max-width: 759px)';
 const TRAIN_MODEL = '9000形';
 export const EVENT_TITLE = '岳南電車9000形に乗車';
-export const UNCONFIRMED_PREFIX = '【運行未確定】';
 const OFFICIAL_URL = 'https://www.gakutetsu.jp/';
 export const TOAST_MESSAGE = 'PoCのため、カレンダーへの登録処理はまだ実装していません';
 export const ADD_TARGETS = ['Googleカレンダー', 'Appleカレンダー', 'Outlook など（ICS）'];
@@ -41,7 +40,7 @@ function addMonths(ym, n) {
 function marker(status) {
   if (status === 'confirmed') return `<span class="cal-mark cal-mark--confirmed" aria-hidden="true">${icon('icon-train')}</span>`;
   if (status === 'none') return '<span class="cal-mark cal-mark--none" aria-hidden="true"></span>';
-  return '<span class="cal-mark cal-mark--unknown" aria-hidden="true"></span>';
+  return '<span class="cal-mark cal-mark--alert" aria-hidden="true">!</span>';
 }
 
 export function init(root, ctx) {
@@ -71,11 +70,10 @@ export function init(root, ctx) {
         </div>
         <div class="cal__grid"></div>
         <ul class="cal__legend" aria-label="凡例">
-          <li>${marker('confirmed')}<span>確定</span></li>
-          <li>${marker('none')}<span>予定なし</span></li>
-          <li>${marker('unknown')}<span>情報未確認</span></li>
+          <li>${marker('confirmed')}<span>${STATUS.confirmed.label}</span></li>
+          <li>${marker('none')}<span>${STATUS.none.label}</span></li>
+          <li>${marker('alert')}<span>${STATUS.alert.label}</span></li>
         </ul>
-        ${operations?.assumed ? '<p class="cal-help">情報未確認の日は、時刻表から想定した便を表示しています</p>' : ''}
       </div>
       <div class="cal__backdrop" hidden></div>
       <aside class="cal__panel" aria-label="選んだ日の詳細"></aside>
@@ -102,7 +100,7 @@ export function init(root, ctx) {
     for (let d = 1; d <= lastDay; d += 1) {
       const date = `${state.month}-${pad(d)}`;
       const day = getDayInfo(date, operations);
-      const st = STATUS[day.status] ?? STATUS.unknown;
+      const st = STATUS[day.status] ?? STATUS.alert;
       const dow = parseDate(date).dow;
       const label = `${m}月${d}日 ${WEEKDAYS[dow]}曜 ${TRAIN_MODEL} ${st.label}${day.title ? ` ${day.title}` : ''}`;
       const cls = ['cal__day', dow === 0 ? 'cal__day--sun' : '', dow === 6 ? 'cal__day--sat' : '',
@@ -122,7 +120,6 @@ export function init(root, ctx) {
   function registrationHTML(day, shown) {
     const slot = TIME_SLOTS.find((s) => s.id === state.slot);
     const run = shown.find((r) => r.index === state.runIndex);
-    const prefix = day.status === 'confirmed' ? '' : UNCONFIRMED_PREFIX;
     let start; let end; let section; let mode;
     if (run) {
       mode = '特定の便';
@@ -140,12 +137,11 @@ export function init(root, ctx) {
       section = FULL_LINE;
     }
     const rows = [
-      ['予定名', `${prefix}${EVENT_TITLE}`],
+      ['予定名', EVENT_TITLE],
       ['年月日', formatDate(state.date, true)],
       ['開始', start],
       ['終了', end],
       ['区間', section],
-      ['運行確度', (STATUS[day.status] ?? STATUS.unknown).label],
     ];
     return `<section class="cal-reg" aria-labelledby="cal-reg-title">
       <h4 class="cal-sub" id="cal-reg-title">登録内容の確認<span class="cal-reg__mode">${escapeHTML(mode)}で登録</span></h4>
@@ -172,10 +168,10 @@ export function init(root, ctx) {
         <span class="cal-run__no">${r.index}便</span>
         <span class="cal-run__time tabular">${toHHMM(r.dep)} – ${toHHMM(r.arr)}</span>
         <span class="cal-run__route">${escapeHTML(STATION_NAME[r.from])} → ${escapeHTML(STATION_NAME[r.to])}</span>
-        ${r.name && !r.isAssumed ? `<span class="cal-run__name">${escapeHTML(r.name)}</span>` : ''}
+        ${r.name ? `<span class="cal-run__name">${escapeHTML(r.name)}</span>` : ''}
       </button></li>`).join('')}</ul>`;
-    } else if (day.status === 'unknown' && all.length === 0) {
-      runsHTML = `<p class="cal-empty">${escapeHTML(STATUS.unknown.long)}</p>`;
+    } else if (day.status !== 'confirmed' && all.length === 0) {
+      runsHTML = `<p class="cal-empty">${escapeHTML((STATUS[day.status] ?? STATUS.alert).long)}</p>`;
     } else {
       runsHTML = '<p class="cal-empty">この時間帯の運行予定はありません</p>';
     }
@@ -196,7 +192,7 @@ export function init(root, ctx) {
           ${statusBadge(day.status)}
           ${day.title ? `<span class="cal-status__title">${escapeHTML(day.title)}</span>` : ''}
         </div>
-        ${day.note ? `<p class="cal-note">${escapeHTML(day.note)}</p>` : ''}
+        ${dayNotes(day).length ? `<ul class="cal-note">${dayNotes(day).map((n) => `<li>${escapeHTML(n)}</li>`).join('')}</ul>` : ''}
         <p class="cal-kind"><span class="cal-kind__label">運行種別</span>${escapeHTML(kinds.length ? kinds.join(' / ') : '―')}</p>
 
         <fieldset class="cal-slots">

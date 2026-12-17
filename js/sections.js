@@ -1,9 +1,9 @@
 import {
-  STATUS, STATION_NAME, getDayInfo, getRuns, locateTrain, formatDate, toHHMM, escapeHTML, icon,
+  STATUS, STATION_NAME, getDayInfo, getRuns, dayNotes, locateTrain, formatDate, toHHMM, escapeHTML, icon,
 } from './core.js';
 
 export function statusBadge(rawStatus, small = false) {
-  const status = STATUS[rawStatus] ? rawStatus : 'unknown';
+  const status = STATUS[rawStatus] ? rawStatus : 'alert';
   const s = STATUS[status];
   return `<span class="status-badge status-badge--${status}${small ? ' status-badge--small' : ''}">${icon(s.icon)}${s.label}</span>`;
 }
@@ -34,26 +34,22 @@ export function renderToday(ctx) {
   document.getElementById('today-date').textContent = formatDate(date, true);
 
   if (!data.operations) {
-    body.innerHTML = `<div class="today__row">${statusBadge('unknown')}</div>
-      <p class="today__line">運行情報を読み込めませんでした。</p>`;
+    body.innerHTML = '<p class="today__line">運行情報を読み込めませんでした。</p>';
     return;
   }
 
   const day = getDayInfo(date, data.operations);
   const runs = getRuns(date, data);
-  const status = STATUS[day.status] ?? STATUS.unknown;
   const lines = [];
 
-  lines.push(`<p class="today__line"><strong>運行確度：</strong>${escapeHTML(status.long)}${day.title ? `（${escapeHTML(day.title)}）` : ''}</p>`);
   if (day.status === 'confirmed') {
     day.services?.forEach((s) => {
-      lines.push(`<p class="today__line">${escapeHTML(s.name)}：${escapeHTML(STATION_NAME[s.from])} ${escapeHTML(s.dep)}発 → ${escapeHTML(STATION_NAME[s.to])} ${escapeHTML(s.arr)}着</p>`);
+      lines.push(`<p class="today__line"><strong>${escapeHTML(s.name)}</strong><br>${escapeHTML(STATION_NAME[s.from])} ${escapeHTML(s.dep)}発 → ${escapeHTML(STATION_NAME[s.to])} ${escapeHTML(s.arr)}着</p>`);
     });
   }
-  if (day.note) lines.push(`<p class="today__line muted">${escapeHTML(day.note)}</p>`);
-  if (day.status === 'unknown' && runs.some((r) => r.isAssumed)) {
-    lines.push('<p class="today__line muted">運用が公開されていないため、時刻表から想定した運行を表示しています。</p>');
-  }
+  if (day.status !== 'confirmed') lines.push(`<p class="today__line">${escapeHTML(STATUS[day.status]?.long ?? '')}</p>`);
+  const notes = dayNotes(day);
+  if (notes.length) lines.push(`<ul class="today__notes">${notes.map((n) => `<li>${escapeHTML(n)}</li>`).join('')}</ul>`);
   if (runs.some((r) => r.stops)) {
     lines.push(`<div class="today__row today__line">${runningLine(ctx, runs, minutes)}</div>`);
   }
