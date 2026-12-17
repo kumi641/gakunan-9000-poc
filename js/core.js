@@ -41,12 +41,24 @@ export const DEBUG = (() => {
   return { minutes: toMinutes(t), date: d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null, startedAt: Date.now() };
 })();
 
+// 発表用: ?present を付けると、開いた時刻に9000形が走っているよう想定運行をずらす（getRuns を参照）。
+// 運行時間外に開いたときだけ、時計を日中の時刻に置き換えて動かす
+const SERVICE_FROM = 6 * 60 + 30;
+const SERVICE_TO = 21 * 60 + 30;
+const PRESENT_FALLBACK_MIN = 13 * 60;
+export const PRESENT = params.has('present') ? { startedAt: Date.now(), real: null } : null;
+
 export function nowJST() {
   if (DEBUG) {
     const real = realNowJST();
     return { date: DEBUG.date ?? real.date, minutes: DEBUG.minutes + (Date.now() - DEBUG.startedAt) / 60000 };
   }
-  return realNowJST();
+  const real = realNowJST();
+  if (PRESENT) {
+    PRESENT.real ??= real.minutes >= SERVICE_FROM && real.minutes <= SERVICE_TO;
+    if (!PRESENT.real) return { date: real.date, minutes: PRESENT_FALLBACK_MIN + (Date.now() - PRESENT.startedAt) / 60000 };
+  }
+  return real;
 }
 
 function realNowJST() {
@@ -114,25 +126,58 @@ function trainToRun(train, dir, timetable) {
   };
 }
 
-// 1編成が折り返しながら走る仮の運用を、時刻表からつくる（デモ表示用）
-function buildDemoChain(diagram, timetable, startMin, endMin) {
-  const all = ['down', 'up'].flatMap((dir) => (diagram?.[dir] ?? []).map((t) => trainToRun(t, dir, timetable)));
+const MIN_TURNAROUND = 2;
+
+// 1編成が終点で折り返しながら走る想定の運用を、時刻表の便をつないでつくる
+function buildChain(all, first, count) {
   const chain = [];
-  let current = all.filter((r) => r.dir === 'down' && r.from === 'yoshiwara' && r.dep >= startMin)
-    .sort((a, b) => a.dep - b.dep)[0];
-  while (current && current.dep < endMin) {
+  let current = first;
+  while (current && chain.length < count) {
     chain.push(current);
     const prev = current;
-    current = all.filter((r) => r.from === prev.to && r.dep >= prev.arr + 2)
+    current = all.filter((r) => r.from === prev.to && r.dep >= prev.arr + MIN_TURNAROUND)
       .sort((a, b) => a.dep - b.dep)[0];
   }
   return chain;
 }
 
-// その日の9000形の運行一覧。isDemo の運行は仮のもの。
-export function getRuns(dateStr, data) {
+function assumedRuns(dateStr, data) {
   const { operations, timetable } = data;
-  const day = getDayInfo(dateStr, operations);
+  const blocks = operations?.assumed?.blocks;
+  if (!timetable || !Array.isArray(blocks)) return [];
+  const diagram = isHolidayDiagram(dateStr, timetable) ? timetable.holiday : timetable.weekday;
+  const all = ['down', 'up'].flatMap((dir) => (diagram?.[dir] ?? []).map((t) => trainToRun(t, dir, timetable)));
+  const byDep = (a, b) => a.dep - b.dep;
+  // 想定ブロックごとに、吉原発の便から往復をつなぐ
+  const chains = blocks.flatMap((b) => {
+    if (typeof b.from !== 'string' || !/^\d{1,2}:\d{2}$/.test(b.from)) return [];
+    const start = toMinutes(b.from);
+    const first = all.filter((r) => r.from === 'yoshiwara' && r.dep >= start).sort(byDep)[0];
+    const chain = buildChain(all, first, Math.max(0, Number(b.roundTrips) || 0) * 2);
+    return chain.length ? [chain] : [];
+  });
+
+  const now = nowJST();
+  if (PRESENT && now.date === dateStr && chains.length) {
+    // 発表用：いまに一番近いブロックを、いま走っている便から始まる同じ往復数のブロックに差し替える。
+    // 1日の往復数は変えず、差し替えたブロックと重なる別のブロックは丸ごと外す
+    const gap = (c) => Math.max(c[0].dep - now.minutes, now.minutes - c.at(-1).arr, 0);
+    const nearest = chains.reduce((a, c) => (gap(c) < gap(a) ? c : a));
+    const sorted = [...all].sort(byDep);
+    const first = sorted.filter((r) => r.dep <= now.minutes && now.minutes < r.arr).at(-1)
+      ?? sorted.filter((r) => r.dep <= now.minutes).at(-1) ?? sorted[0];
+    const present = buildChain(all, first, nearest.length);
+    const from = present[0].dep - MIN_TURNAROUND;
+    const to = present.at(-1).arr + MIN_TURNAROUND;
+    const others = chains.filter((c) => c !== nearest && (c.at(-1).arr < from || c[0].dep > to));
+    return others.concat([present]).flat();
+  }
+  return chains.flat();
+}
+
+// その日の9000形の運行一覧。isAssumed の運行は時刻表から想定したもの。
+export function getRuns(dateStr, data) {
+  const day = getDayInfo(dateStr, data.operations);
   const runs = (day.services ?? []).map((s) => ({
     trainNo: s.trainNo ?? '',
     dir: s.dir ?? '',
@@ -145,13 +190,11 @@ export function getRuns(dateStr, data) {
     kind: s.kind,
     name: s.name,
     reservation: s.reservation ?? '',
-    isDemo: false,
+    isAssumed: false,
   }));
-  if (day.status === 'unknown' && operations?.demoMode && timetable) {
-    const diagram = isHolidayDiagram(dateStr, timetable) ? timetable.holiday : timetable.weekday;
-    const demo = operations.demoWindow ?? { from: '09:00', to: '17:00' };
-    buildDemoChain(diagram, timetable, toMinutes(demo.from), toMinutes(demo.to))
-      .forEach((r) => runs.push({ ...r, kind: 'regular', name: '定期列車', reservation: '', isDemo: true }));
+  if (day.status === 'unknown') {
+    assumedRuns(dateStr, data)
+      .forEach((r) => runs.push({ ...r, kind: 'regular', name: '定期列車', reservation: '', isAssumed: true }));
   }
   return runs.sort((a, b) => a.dep - b.dep).map((r, i) => ({ ...r, index: i + 1 }));
 }

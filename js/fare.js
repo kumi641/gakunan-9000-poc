@@ -37,7 +37,7 @@ function renderResult(fares, state) {
   return `
     <p class="fare__amount tabular">${yen}円</p>
     <p class="fare__meta">片道・${TYPES[state.type]}</p>
-    ${hasKm ? `<p class="fare__km tabular">約 ${km} km</p><p class="fare__km-source">${escapeHTML(fares.kmSource)}</p>` : ''}
+    ${hasKm ? `<p class="fare__km tabular">約 ${km} km</p>` : ''}
     ${state.type === 'child' ? `<p class="fare__child-rule">${escapeHTML(fares.childRule)}</p>` : ''}`;
 }
 
@@ -49,7 +49,7 @@ function renderNotes(fares) {
   return `
     <p>${escapeHTML(fares.paymentNote)}</p>
     ${dayPass}
-    <p>運賃は ${escapeHTML(fares.checkedAt)} 時点の公式運賃表に基づきます。<a href="${escapeHTML(fares.source)}" target="_blank" rel="noopener">公式運賃表を見る</a></p>`;
+    <p><a href="${escapeHTML(fares.source)}" target="_blank" rel="noopener">公式の運賃表を見る</a></p>`;
 }
 
 export function init(root, ctx) {

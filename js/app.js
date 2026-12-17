@@ -1,7 +1,7 @@
 import { nowJST, DEBUG } from './core.js';
 import { renderToday, renderSpotList, renderDataMeta, watchSectionNav, showToast } from './sections.js';
 
-const DATA_FILES = ['operations', 'timetable', 'fares', 'geo', 'spots'];
+const DATA_FILES = ['operations', 'timetable', 'fares', 'geo', 'spots', 'factories'];
 
 async function loadJSON(name) {
   const res = await fetch(`data/${name}.json`, { cache: 'no-cache' });
@@ -44,7 +44,6 @@ async function main() {
   const data = await loadData();
   const ctx = { data, bus: createBus(), now: nowJST, toast: showToast };
 
-  document.getElementById('demo-chip').hidden = !data.operations?.demoMode;
   if (DEBUG) {
     const bar = document.createElement('p');
     bar.className = 'debug-bar';

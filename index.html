@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="岳南電車9000形の運行予定・走行位置（時刻表に基づく推定）・運賃・沿線の見どころをまとめたPoC。デモ表示を含みます。">
-  <meta name="theme-color" content="#234B51">
-  <title>岳南電車 9000形 運行情報（PoC）</title>
+  <meta name="description" content="岳南電車9000形の運行予定・走行位置（時刻表に基づく推定）・運賃・沿線の見どころ。">
+  <meta name="theme-color" content="#D9694F">
+  <title>9000形 運行情報</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@700&display=swap">
+  <link rel="icon" href="assets/svg/B05_sparkle.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/map.css">
   <link rel="stylesheet" href="css/calendar.css">
@@ -18,33 +19,24 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__title" href="#top">
-        <span class="site-header__company">岳南電車</span>
-        <span class="site-header__name">9000形 運行情報</span>
-      </a>
-      <span class="demo-chip" id="demo-chip" hidden>デモ表示</span>
-    </div>
-    <nav class="section-nav" aria-label="ページ内の移動">
-      <a href="#map-section">走行マップ</a>
-      <a href="#calendar-section">運行カレンダー</a>
-      <a href="#fare-section">運賃案内</a>
-      <a href="#story-section">9000形ものがたり</a>
-      <a href="#spots-section">沿線の見どころ</a>
-    </nav>
-  </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero__photo" src="assets/photo/9000_hero.webp" alt="岳南電車9000形（9001）の正面。インターナショナルオレンジの車体に白い帯" width="902" height="600">
-      <div class="hero__text">
-        <p class="hero__company">岳南電車</p>
-        <h1 class="hero__title" id="hero-title"><span class="hero__model">9000形</span><span class="hero__sub">運行情報</span></h1>
-        <p class="hero__tagline">富士のまちを走る、<br>昭和の名車</p>
-      </div>
-      <p class="hero__credit">写真：<span id="photo-credit">出典を記載予定</span></p>
-    </section>
+    <div class="page-head" id="top">
+      <h1 class="page-title">9000形 運行情報</h1>
+      <div class="rail-line" aria-hidden="true"></div>
+      <p class="page-lead">岳南電車9000形の運行予定・走行位置・運賃・沿線の見どころをまとめました。</p>
+      <nav class="section-nav" aria-label="ページ内の移動">
+        <a href="#map-section">走行マップ</a>
+        <a href="#calendar-section">運行カレンダー</a>
+        <a href="#fare-section">運賃案内</a>
+        <a href="#story-section">9000形ものがたり</a>
+        <a href="#spots-section">沿線の見どころ</a>
+      </nav>
+      <figure class="hero">
+        <img class="hero__photo" src="assets/photo/9000_hero.webp" alt="岳南電車9000形（9001）の正面。インターナショナルオレンジの車体に白い帯" width="902" height="600">
+        <figcaption class="hero__credit">写真：<span id="photo-credit">出典を記載予定</span></figcaption>
+      </figure>
+    </div>
 
     <section class="today" id="today" aria-labelledby="today-title" aria-live="polite">
       <div class="today__head">
@@ -59,7 +51,7 @@
     <section class="section" id="map-section" aria-labelledby="map-title">
       <div class="section__head">
         <h2 class="section__title" id="map-title">走行マップ</h2>
-        <p class="section__lead">時刻表に基づく推定位置です。GPSによる実際の位置ではありません。</p>
+        <p class="section__lead">時刻表に基づく推定位置です（GPSではありません）。</p>
       </div>
       <div class="railmap" id="railmap">
         <p class="muted railmap__loading">地図を読み込み中…</p>
@@ -69,7 +61,7 @@
     <section class="section" id="calendar-section" aria-labelledby="calendar-title">
       <div class="section__head">
         <h2 class="section__title" id="calendar-title">運行カレンダー</h2>
-        <p class="section__lead">日付を選ぶと、その日の9000形の運行予定を確認できます。</p>
+        <p class="section__lead">日付を選ぶと、その日の運行予定が分かります。</p>
       </div>
       <div id="calendar-root"></div>
     </section>
@@ -77,7 +69,7 @@
     <section class="section" id="fare-section" aria-labelledby="fare-title">
       <div class="section__head">
         <h2 class="section__title" id="fare-title">運賃案内</h2>
-        <p class="section__lead">乗る駅と降りる駅を選んでください。</p>
+        <p class="section__lead">乗る駅と降りる駅を選ぶと運賃が出ます。</p>
       </div>
       <div id="fare-root"></div>
     </section>
@@ -85,7 +77,7 @@
     <section class="section" id="story-section" aria-labelledby="story-title">
       <div class="section__head">
         <h2 class="section__title" id="story-title">9000形ものがたり</h2>
-        <p class="section__lead">東京の特急から、富士のまちの電車へ。</p>
+        <p class="section__lead">東京の特急から、富士の電車へ。</p>
       </div>
       <ol class="story">
         <li class="story__item">
@@ -117,7 +109,7 @@
     <section class="section" id="spots-section" aria-labelledby="spots-title">
       <div class="section__head">
         <h2 class="section__title" id="spots-title">沿線の見どころ</h2>
-        <p class="section__lead">9000形に乗ったら、途中の駅でも降りてみませんか。</p>
+        <p class="section__lead">途中の駅で降りてみませんか。</p>
       </div>
       <ul class="spot-list" id="spot-list"></ul>
     </section>
@@ -134,7 +126,6 @@
     </ul>
     <ul class="notice-list">
       <li>このサイトは大学のフィールドワークで作成したPoC（試作）です。岳南電車の公式サイトではありません。</li>
-      <li>「デモ表示」と書かれた運行は、画面の説明のための仮のものです。実際の9000形の運用ではありません。</li>
       <li>列車の位置は時刻表に基づく推定です。遅れや運休は反映されません。</li>
       <li>運行予定は変更される場合があります。最新情報は岳南電車公式サイトをご確認ください。</li>
     </ul>

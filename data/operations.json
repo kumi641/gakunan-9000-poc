@@ -1,11 +1,27 @@
 {
   "lastUpdated": "2026-12-17T22:00:00+09:00",
-  "demoMode": true,
-  "demoWindow": { "from": "05:00", "to": "23:59" },
-  "demoNote": "9000形が定期列車のどの便に入るかは公開されていません。「情報未確認」の日は、画面の説明のために、時刻表から作った仮の運行を「デモ表示」として示しています。",
+  "assumed": {
+    "note": "9000形がどの便に入るかは公開されていないため、情報未確認の日は時刻表から想定した運行を示しています。",
+    "blocks": [
+      {
+        "from": "08:20",
+        "roundTrips": 2
+      },
+      {
+        "from": "13:20",
+        "roundTrips": 3
+      }
+    ]
+  },
   "sources": [
-    { "label": "富士の宵", "url": "https://www.gakutetsu.jp/event/fujinoyoi.html" },
-    { "label": "夜景電車", "url": "https://www.gakutetsu.jp/event/yakei_train.html" }
+    {
+      "label": "富士の宵",
+      "url": "https://www.gakutetsu.jp/event/fujinoyoi.html"
+    },
+    {
+      "label": "夜景電車",
+      "url": "https://www.gakutetsu.jp/event/yakei_train.html"
+    }
   ],
   "days": [
     {
@@ -14,7 +30,15 @@
       "title": "富士の宵",
       "note": "公式に9000形での運行と発表されているイベント列車です。車内の照明を消して特別ダイヤで走ります。乗車には予約が必要です（セブンチケット、大人3,600円）。特別ダイヤのため、地図上の位置表示はありません。",
       "services": [
-        { "kind": "event", "name": "富士の宵（特別ダイヤ）", "from": "yoshiwara", "dep": "18:46", "to": "yoshiwara", "arr": "20:48", "reservation": "要予約（セブンチケット）" }
+        {
+          "kind": "event",
+          "name": "富士の宵（特別ダイヤ）",
+          "from": "yoshiwara",
+          "dep": "18:46",
+          "to": "yoshiwara",
+          "arr": "20:48",
+          "reservation": "要予約（セブンチケット）"
+        }
       ]
     },
     {

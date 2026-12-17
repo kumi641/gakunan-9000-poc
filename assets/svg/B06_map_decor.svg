@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- 昭和の絵地図風の装飾部品。線 #263A40、くすんだ塗り。文字なし（N のみ）。 -->
+
+  <symbol id="deco-wave" viewBox="0 0 48 16" fill="none" stroke="#3F6F73"
+          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8q4-7 8 0t8 0 8 0 8 0 8 0" stroke="#5E8F92"/>
+    <path d="M9 14q3-5 6 0t6 0 6 0" stroke="#7FA9AA"/>
+  </symbol>
+
+  <symbol id="deco-boat" viewBox="0 0 48 36" stroke="#263A40" stroke-width="1.4"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2 28q22 4 44 0" fill="none" stroke="#5E8F92"/>
+    <path d="M4 21h40l-5 8H9Z" fill="#B98A5A"/>
+    <path d="M4 21h40" fill="none"/>
+    <rect x="9" y="14" width="13" height="7" fill="#F5E8CF"/>
+    <rect x="11.5" y="16" width="3" height="3" fill="#9CC3C0" stroke-width="1"/>
+    <rect x="16.5" y="16" width="3" height="3" fill="#9CC3C0" stroke-width="1"/>
+    <rect x="24" y="16" width="9" height="5" fill="#C65320"/>
+    <path d="M28 16V8" fill="none"/>
+    <path d="M28 8l6 3-6 2" fill="#F5E8CF" stroke-width="1.1"/>
+    <path d="M7 31q4 3 8 0t8 0 8 0 8 0" fill="none" stroke="#7FA9AA" stroke-width="1.2"/>
+  </symbol>
+
+  <symbol id="deco-cloud" viewBox="0 0 64 32" stroke="#263A40" stroke-width="1.3"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 26a7 7 0 0 1 1-13.9A9 9 0 0 1 28 9a8 8 0 0 1 14 2 8 8 0 0 1 13 7 6 6 0 0 1-2 8Z" fill="#FFF7E8"/>
+    <path d="M17 17a3.5 3.5 0 1 1 3.5 3.5M31 14a3 3 0 1 1 3 3M45 18a3 3 0 1 1 3 3" fill="none" stroke="#8FA9A8"/>
+    <path d="M14 26h38" fill="none" stroke="#C9D8D3"/>
+  </symbol>
+
+  <symbol id="deco-compass" viewBox="0 0 48 48" stroke="#263A40" stroke-width="1.3"
+          stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="24" cy="26" r="17" fill="#F5E8CF"/>
+    <circle cx="24" cy="26" r="13.5" fill="none" stroke-dasharray="1.5 3"/>
+    <path d="M24 10l5 16-5-3-5 3Z" fill="#C65320"/>
+    <path d="M24 42l-5-16 5 3 5-3Z" fill="#9CC3C0"/>
+    <path d="M9 26h6M33 26h6" fill="none"/>
+    <text x="24" y="8.5" text-anchor="middle" font-family="serif" font-size="9" font-weight="700"
+          fill="#263A40" stroke="none">N</text>
+  </symbol>
+
+  <symbol id="deco-paddy" viewBox="0 0 56 40" stroke="#263A40" stroke-width="1.2"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 6h44l-6 30H2Z" fill="#B7C47E"/>
+    <path d="M10.5 6l-6 30M16 6l-6 30M21.5 6l-6 30M27 6l-6 30M32.5 6l-6 30M38 6l-6 30M43.5 6l-6 30" fill="none" stroke="#8A9A55" stroke-width="1"/>
+    <path d="M8 6h44l-6 30H2Z" fill="none"/>
+    <path d="M6 15h44M4.5 25h44" fill="none" stroke="#DCC49A" stroke-width="0.9" stroke-dasharray="2 2.5"/>
+  </symbol>
+
+  <symbol id="deco-tea" viewBox="0 0 56 40" stroke="#263A40" stroke-width="1.2"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M6 10q22-10 46 0l-4 26H2Z" fill="#DCC49A"/>
+    <path d="M5 27q6-9 12 0M18 27q6-9 12 0M31 27q6-9 12 0M43 27q4-7 8-1" fill="#7C9A55" stroke="#3F4F2C"/>
+    <path d="M10 18q6-9 12 0M23 18q6-9 12 0M36 18q6-9 12 0" fill="#8BA860" stroke="#3F4F2C"/>
+    <path d="M14 12q5-6 10 0M27 12q5-6 10 0" fill="#9BB56C" stroke="#3F4F2C"/>
+  </symbol>
+
+  <symbol id="deco-smoke" viewBox="0 0 32 48" stroke="#8FA9A8" stroke-width="1.2"
+          stroke-linejoin="round" fill="#FFF7E8">
+    <circle cx="13" cy="38" r="7"/>
+    <circle cx="18" cy="24" r="8.5"/>
+    <circle cx="14" cy="9.5" r="7.5" fill="#F5EFE2"/>
+  </symbol>
+
+  <symbol id="deco-bird" viewBox="0 0 40 24" fill="none" stroke="#263A40"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10q4-5 7 0 3-5 7 0"/>
+    <path d="M20 5q3-4 5.5 0 2.5-4 5.5 0"/>
+    <path d="M17 18q3-4 5.5 0 2.5-4 5.5 0"/>
+  </symbol>
+
+  <symbol id="deco-tree-row" viewBox="0 0 60 32" stroke="#263A40" stroke-width="1.3"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 29v-9M30 29v-9M50 29v-9" fill="none" stroke="#7A5736" stroke-width="2"/>
+    <circle cx="10" cy="14" r="9" fill="#8DA25F"/>
+    <circle cx="30" cy="14" r="9" fill="#7C9A55"/>
+    <circle cx="50" cy="14" r="9" fill="#8DA25F"/>
+    <path d="M6 12q3-3 5-1M26 12q3-3 5-1M46 12q3-3 5-1" fill="none" stroke="#B7C47E" stroke-width="1.1"/>
+    <path d="M3 30h54" fill="none" stroke="#A9B77A"/>
+  </symbol>
+
+  <symbol id="deco-shrine" viewBox="0 0 40 40" stroke="#263A40" stroke-width="1.2"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2 10q18 4 36 0l-2 4H4Z" fill="#263A40"/>
+    <path d="M5 16h30" fill="none" stroke-width="3" stroke="#C65320"/>
+    <rect x="7" y="14" width="4.5" height="24" fill="#C65320"/>
+    <rect x="28.5" y="14" width="4.5" height="24" fill="#C65320"/>
+    <path d="M11.5 22h17" fill="none" stroke-width="2.4" stroke="#C65320"/>
+    <path d="M20 14v8" fill="none"/>
+    <path d="M4 38h32" fill="none" stroke="#A9B77A" stroke-width="1.4"/>
+  </symbol>
+
+  <symbol id="deco-chimney" viewBox="0 0 16 48" stroke="#263A40" stroke-width="1.2"
+          stroke-linejoin="round">
+    <path d="M4.5 4h7l2 42H2.5Z" fill="#F5E8CF"/>
+    <path d="M4 12l1.6-8h4.8l1.6 8-1.2 0Z" fill="none" stroke="none"/>
+    <path d="M4.1 13h7.8l.5 9H3.6Z M3.2 31h9.6l.5 9H2.7Z" fill="#C65320" stroke-width="1"/>
+    <path d="M3 4h10" fill="none" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1 46h14" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="deco-mountain-small" viewBox="0 0 96 32" stroke="#263A40" stroke-width="1.3"
+          stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2 30L20 11q4-3 8 1l8 6 10-12q3-3 6 0l14 15 8-6q3-2 6 0L94 30Z" fill="#8FA46A"/>
+    <path d="M40 8l-6 8 5 2 3-4 4 5M20 11l-5 7 5-1 4 5" fill="none" stroke="#5E7148" stroke-width="1"/>
+    <path d="M2 30h92" fill="none" stroke="#A9B77A"/>
+  </symbol>
+</svg>

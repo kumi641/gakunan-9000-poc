@@ -1,88 +1,159 @@
 [
-  {
-    "id": "taketori-park",
-    "name": "竹採公園",
-    "lat": 35.17037,
-    "lon": 138.71655,
-    "coordSource": "富士市公式 竹採公園ページ掲載の地図リンク（35.1703710508506, 138.7165501712956）",
-    "nearestStationId": "hina",
-    "access": "比奈駅から徒歩約10〜20分",
-    "description": "富士市に伝わるかぐや姫伝説にちなむ歴史公園。竹林に「竹採姫」と刻まれた石碑があり、白隠禅師の墓も残る。国司の庭や水琴窟、芝生広場を備える。",
-    "url": "https://www.city.fuji.shizuoka.jp/1040200000/shisetsu/p000063.html",
-    "sources": [
-      "https://www.city.fuji.shizuoka.jp/1040200000/shisetsu/p000063.html",
-      "https://www.city.fuji.shizuoka.jp/1005330000/p005612.html",
-      "https://www.city.fuji.shizuoka.jp/4005230000/p003475.html",
-      "https://www.gakutetsu.jp/station/hina.html"
-    ],
-    "sprite": "bamboo",
-    "photo": null,
-    "note": "徒歩時間は富士市の観光資料で版により異なる（令和3年度版は10分、令和5年度版は20分）。公式に1つの値は確認できなかったため幅で記載。かぐや姫が富士山へ帰ったという言い伝えの出典は富士市「かぐや姫物語」ページ。"
-  },
-  {
-    "id": "yoshiwara-shotengai",
-    "name": "吉原商店街",
-    "lat": 35.16089,
-    "lon": 138.68996,
-    "coordSource": "吉原本町駅の座標（Wikipedia 吉原本町駅 記載値 北緯35度9分39.20秒 東経138度41分23.85秒）。商店街は同駅付近の県道沿いのため駅位置で代用",
-    "nearestStationId": "yoshiwara-honcho",
-    "access": "吉原本町駅から徒歩すぐ",
-    "description": "東海道の宿場町・吉原宿を前身とする商店街。吉原本町駅と吉原中央駅（バス）がある県道沿いに広がり、旧吉原市の中心地とされる。宿場まつりなどの行事がある。",
-    "url": "https://www.city.fuji.shizuoka.jp/documents/4605/rn2ola000001l50t.pdf",
-    "sources": [
-      "https://www.city.fuji.shizuoka.jp/documents/4605/rn2ola000001l50t.pdf",
-      "https://www.pref.shizuoka.jp/sangyoshigoto/shokogyoservice/communitybusiness/1040780/1028236.html",
-      "https://www.gakutetsu.jp/station/yoshiwarahoncho.html",
-      "https://ja.wikipedia.org/wiki/吉原本町駅"
-    ],
-    "sprite": "shop",
-    "photo": null,
-    "note": "正式名称は富士市資料で運営主体が「吉原商店街振興組合」、道路の愛称が「吉原商店街」。Wikipediaは近接の「岳南商店街」も併記。商店街の観光公式サイトは確認できず、url は富士市の資料。座標は駅位置による近似。「徒歩すぐ」は資料上の位置関係からの記述で、徒歩分数の公式表記は未確認。 地図上の印は、駅の印と重ならないよう表示位置をずらしている（mapOffset）。",
-    "mapOffset": [
-      55,
-      30
-    ]
-  },
-  {
-    "id": "gakutetsu-kikansha-hiroba",
-    "name": "がくてつ機関車ひろば",
-    "lat": 35.16114,
-    "lon": 138.72385,
-    "coordSource": "岳南富士岡駅の座標（Wikipedia 岳南富士岡駅 記載値 35.1611417, 138.7238528）。ひろばは駅構内のため駅位置を使用",
-    "nearestStationId": "gakunan-fujioka",
-    "access": "岳南富士岡駅構内（駅から徒歩すぐ）",
-    "description": "岳南富士岡駅構内に貨物時代の電気機関車4両を展示。ED501、ED291、ED402、ED403が並ぶ。架線は無電圧化され、パンタグラフを上げた姿で見られる。",
-    "url": "https://www.gakutetsu.jp/kikansya_hiroba.html",
-    "sources": [
-      "https://www.gakutetsu.jp/kikansya_hiroba.html",
-      "https://www.gakutetsu.jp/station/gakunan_fujioka.html",
-      "https://www.at-s.com/spot/article/949897",
-      "https://ja.wikipedia.org/wiki/岳南富士岡駅"
-    ],
-    "sprite": "depot",
-    "photo": null,
-    "note": "ED403の製造年は公式ページ内で昭和40年と昭和41年（1966年）の記載が混在。ED291も1926年12月／昭和2年の両記載がある。年は description に書いていない。利用時間・料金は未記載（要確認）。 地図上の印は、駅の印と重ならないよう表示位置をずらしている（mapOffset）。",
-    "mapOffset": [
-      0,
-      70
-    ]
-  },
-  {
-    "id": "tagonoura-port",
-    "name": "田子の浦港（ふじのくに田子の浦みなと公園）",
-    "lat": 35.1357,
-    "lon": 138.69273,
-    "coordSource": "富士市公式 ふじのくに田子の浦みなと公園・田子の浦港ページ掲載の地図リンク（35.13569775530625, 138.6927266057078）",
-    "nearestStationId": "yoshiwara",
-    "access": "吉原駅から徒歩約45分（バスは田子浦地区コミュニティバス「しおかぜ」）",
-    "description": "駿河湾に面し、海抜ゼロメートルから富士山を望む港。公園には高さ37.76mの富士山の100分の1模型「富士山ドラゴンタワー」がある。近くの漁協食堂で田子の浦しらすが食べられる。",
-    "url": "https://www.city.fuji.shizuoka.jp/1005330000/miryoku/p008186.html",
-    "sources": [
-      "https://www.city.fuji.shizuoka.jp/1005330000/miryoku/p008186.html",
-      "https://www.pref.shizuoka.jp/sangyoshigoto/suisan/suisangyo/uocching/1003397/1043925/1028089.html"
-    ],
-    "sprite": "harbor",
-    "photo": null,
-    "note": "漁協食堂（富士市前田866-6、座標35.1391725, 138.6909786）は静岡県公式ページでJR吉原駅から徒歩約30分。営業は4〜12月でお盆・冬季休業と県ページにあるが、営業時間・料金は今回掲載しない。"
-  }
+ {
+  "id": "taketori-park",
+  "name": "竹採公園",
+  "lat": 35.17037,
+  "lon": 138.71655,
+  "coordSource": "富士市公式 竹採公園ページ掲載の地図リンク（35.1703710508506, 138.7165501712956）",
+  "nearestStationId": "hina",
+  "access": "比奈駅から徒歩約10〜20分",
+  "description": "富士市に伝わるかぐや姫伝説にちなむ歴史公園。竹林に「竹採姫」と刻まれた石碑があり、白隠禅師の墓も残る。国司の庭や水琴窟、芝生広場を備える。",
+  "url": "https://www.city.fuji.shizuoka.jp/1040200000/shisetsu/p000063.html",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/1040200000/shisetsu/p000063.html",
+   "https://www.city.fuji.shizuoka.jp/1005330000/p005612.html",
+   "https://www.city.fuji.shizuoka.jp/4005230000/p003475.html",
+   "https://www.gakutetsu.jp/station/hina.html"
+  ],
+  "sprite": "bamboo",
+  "photo": null,
+  "note": "徒歩時間は富士市の観光資料で版により異なる（令和3年度版は10分、令和5年度版は20分）。公式に1つの値は確認できなかったため幅で記載。かぐや姫が富士山へ帰ったという言い伝えの出典は富士市「かぐや姫物語」ページ。"
+ },
+ {
+  "id": "yoshiwara-shotengai",
+  "name": "吉原商店街",
+  "lat": 35.16089,
+  "lon": 138.68996,
+  "coordSource": "吉原本町駅の座標（Wikipedia 吉原本町駅 記載値 北緯35度9分39.20秒 東経138度41分23.85秒）。商店街は同駅付近の県道沿いのため駅位置で代用",
+  "nearestStationId": "yoshiwara-honcho",
+  "access": "吉原本町駅から徒歩すぐ",
+  "description": "東海道の宿場町・吉原宿を前身とする商店街。吉原本町駅と吉原中央駅（バス）がある県道沿いに広がり、旧吉原市の中心地とされる。宿場まつりなどの行事がある。",
+  "url": "https://www.city.fuji.shizuoka.jp/documents/4605/rn2ola000001l50t.pdf",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/documents/4605/rn2ola000001l50t.pdf",
+   "https://www.pref.shizuoka.jp/sangyoshigoto/shokogyoservice/communitybusiness/1040780/1028236.html",
+   "https://www.gakutetsu.jp/station/yoshiwarahoncho.html",
+   "https://ja.wikipedia.org/wiki/吉原本町駅"
+  ],
+  "sprite": "shop",
+  "photo": null,
+  "note": "正式名称は富士市資料で運営主体が「吉原商店街振興組合」、道路の愛称が「吉原商店街」。Wikipediaは近接の「岳南商店街」も併記。商店街の観光公式サイトは確認できず、url は富士市の資料。座標は駅位置による近似。「徒歩すぐ」は資料上の位置関係からの記述で、徒歩分数の公式表記は未確認。 地図上の印は、駅の印と重ならないよう表示位置をずらしている（mapOffset）。",
+  "mapOffset": [
+   55,
+   30
+  ]
+ },
+ {
+  "id": "gakutetsu-kikansha-hiroba",
+  "name": "がくてつ機関車ひろば",
+  "lat": 35.16114,
+  "lon": 138.72385,
+  "coordSource": "岳南富士岡駅の座標（Wikipedia 岳南富士岡駅 記載値 35.1611417, 138.7238528）。ひろばは駅構内のため駅位置を使用",
+  "nearestStationId": "gakunan-fujioka",
+  "access": "岳南富士岡駅構内（駅から徒歩すぐ）",
+  "description": "岳南富士岡駅構内に貨物時代の電気機関車4両を展示。ED501、ED291、ED402、ED403が並ぶ。架線は無電圧化され、パンタグラフを上げた姿で見られる。",
+  "url": "https://www.gakutetsu.jp/kikansya_hiroba.html",
+  "sources": [
+   "https://www.gakutetsu.jp/kikansya_hiroba.html",
+   "https://www.gakutetsu.jp/station/gakunan_fujioka.html",
+   "https://www.at-s.com/spot/article/949897",
+   "https://ja.wikipedia.org/wiki/岳南富士岡駅"
+  ],
+  "sprite": "depot",
+  "photo": null,
+  "note": "ED403の製造年は公式ページ内で昭和40年と昭和41年（1966年）の記載が混在。ED291も1926年12月／昭和2年の両記載がある。年は description に書いていない。利用時間・料金は未記載（要確認）。 地図上の印は、駅の印と重ならないよう表示位置をずらしている（mapOffset）。",
+  "mapOffset": [
+   0,
+   70
+  ]
+ },
+ {
+  "id": "tagonoura-port",
+  "name": "田子の浦港（ふじのくに田子の浦みなと公園）",
+  "lat": 35.1357,
+  "lon": 138.69273,
+  "coordSource": "富士市公式 ふじのくに田子の浦みなと公園・田子の浦港ページ掲載の地図リンク（35.13569775530625, 138.6927266057078）",
+  "nearestStationId": "yoshiwara",
+  "access": "吉原駅から徒歩約45分（バスは田子浦地区コミュニティバス「しおかぜ」）",
+  "description": "駿河湾に面し、海抜ゼロメートルから富士山を望む港。公園には高さ37.76mの富士山の100分の1模型「富士山ドラゴンタワー」がある。近くの漁協食堂で田子の浦しらすが食べられる。",
+  "url": "https://www.city.fuji.shizuoka.jp/1005330000/miryoku/p008186.html",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/1005330000/miryoku/p008186.html",
+   "https://www.pref.shizuoka.jp/sangyoshigoto/suisan/suisangyo/uocching/1003397/1043925/1028089.html"
+  ],
+  "sprite": "harbor",
+  "photo": null,
+  "note": "漁協食堂（富士市前田866-6、座標35.1391725, 138.6909786）は静岡県公式ページでJR吉原駅から徒歩約30分。営業は4〜12月でお盆・冬季休業と県ページにあるが、営業時間・料金は今回掲載しない。"
+ },
+ {
+  "id": "harada-park",
+  "name": "原田公園",
+  "lat": 35.169941,
+  "lon": 138.703232,
+  "coordSource": "国土地理院 住所検索API（富士市原田704）",
+  "nearestStationId": "gakunan-harada",
+  "access": "岳南原田駅から約500m（徒歩10分ほどが目安）",
+  "description": "松原川沿いの丘を生かした広い公園。大きなローラー滑り台などの遊具があり、夏はせせらぎで水遊びができる。6〜7月はアジサイが見ごろ。",
+  "url": "https://www.city.fuji.shizuoka.jp/1040200000/shisetsu/p000066.html",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/1040200000/shisetsu/p000066.html",
+   "https://www.gakutetsu.jp/station/gakunan_harada.html"
+  ],
+  "sprite": "trees",
+  "photo": null,
+  "note": "岳南電車の公式の駅案内に徒歩時間の記載がないため、駅からの直線距離をもとにした目安（確認日 2026-12-18）"
+ },
+ {
+  "id": "harada-spring-park",
+  "name": "原田湧水池公園",
+  "lat": 35.172775,
+  "lon": 138.709091,
+  "coordSource": "国土地理院 住所検索API（富士市原田1147。市の湧水調査資料の住所 原田1147-4）",
+  "nearestStationId": "gakunan-harada",
+  "access": "岳南原田駅から約820m（徒歩15分ほどが目安）",
+  "description": "湧き水を引いた水路と池のある公園。昔、精米に使われた水車小屋が復元されており、この辺りが水車の精米で栄えたことを伝えている。",
+  "url": "https://www.city.fuji.shizuoka.jp/1040200000/miryoku/p007394.html",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/1040200000/miryoku/p007394.html",
+   "https://www.city.fuji.shizuoka.jp/documents/7342/kb719c0000003cm2.pdf"
+  ],
+  "sprite": "spring",
+  "photo": null,
+  "note": "岳南電車の公式の駅案内に徒歩時間の記載がないため、駅からの直線距離をもとにした目安（確認日 2026-12-18）。入口が分かりにくく、駐車場はない（市の散策マップ）"
+ },
+ {
+  "id": "eimeiji-takifudo",
+  "name": "永明寺・瀧不動",
+  "lat": 35.1717,
+  "lon": 138.7116,
+  "coordSource": "国土地理院 住所検索API（永明寺 富士市原田1167。瀧不動は原田1352で約90m東）",
+  "nearestStationId": "gakunan-harada",
+  "access": "岳南原田駅から約850m（徒歩15分ほどが目安）",
+  "description": "湧き水の多い「泉の郷」にある寺。境内の瀧不動は、いぼが取れるという言い伝えのある不動明王として知られる。お参りできるのは瀧不動の側で、寺の庭園は見学できない。",
+  "url": "https://www.city.fuji.shizuoka.jp/1040200000/miryoku/p007394.html",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/1040200000/miryoku/p007394.html"
+  ],
+  "sprite": "temple",
+  "photo": null,
+  "note": "岳南電車の公式の駅案内に徒歩時間の記載がないため、駅からの直線距離をもとにした目安（確認日 2026-12-18）。永明寺の庭園は見学不可と市が明記"
+ },
+ {
+  "id": "sudo-senninzuka-kofun",
+  "name": "須津千人塚古墳",
+  "lat": 35.172035,
+  "lon": 138.743668,
+  "coordSource": "国土地理院 住所検索API（富士市神谷846。市の公開記念行事の会場所在地）",
+  "nearestStationId": "kamiya",
+  "access": "神谷駅から約1.2km（徒歩20分ほどが目安）",
+  "description": "7世紀の中ごろに造られた円墳で、県東部でも大きな横穴式石室をもつ。整備され、野外の博物館として公開されている。石室の中の見学は市の文化財課に問い合わせが必要。",
+  "url": "https://www.city.fuji.shizuoka.jp/1005330000/p008398.html",
+  "sources": [
+   "https://www.city.fuji.shizuoka.jp/1005330000/p008398.html",
+   "https://www.city.fuji.shizuoka.jp/kanko/rekishi/bunkazaihogo/sudokofun/index.html"
+  ],
+  "sprite": "kofun",
+  "photo": null,
+  "note": "岳南電車の公式の駅案内に徒歩時間の記載がないため、駅からの直線距離をもとにした目安（確認日 2026-12-18）。2025-11-01から一般公開。座標は会場の所在地で、古墳の地番と同じかは未確認"
+ }
 ]

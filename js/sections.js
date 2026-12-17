@@ -8,10 +8,6 @@ export function statusBadge(rawStatus, small = false) {
   return `<span class="status-badge status-badge--${status}${small ? ' status-badge--small' : ''}">${icon(s.icon)}${s.label}</span>`;
 }
 
-export function demoNote(text = 'デモ表示') {
-  return `<span class="demo-note">${escapeHTML(text)}</span>`;
-}
-
 function runningLine(ctx, runs, minutes) {
   const located = locateTrain(runs, minutes);
   if (located) {
@@ -19,18 +15,16 @@ function runningLine(ctx, runs, minutes) {
     const where = a.stationId === b.stationId
       ? `${STATION_NAME[a.stationId]}駅`
       : `${STATION_NAME[a.stationId]}〜${STATION_NAME[b.stationId]}`;
-    return `<span class="running-pill">${icon('icon-train')}いま走行中（推定）：${escapeHTML(where)}／${escapeHTML(STATION_NAME[run.to])}行き</span>
-      ${run.isDemo ? demoNote() : ''}`;
+    return `<span class="running-pill">${icon('icon-train')}いま走行中（推定）：${escapeHTML(where)}／${escapeHTML(STATION_NAME[run.to])}行き</span>`;
   }
   const next = runs.find((r) => r.dep > minutes);
   const prev = [...runs].reverse().find((r) => r.stops && r.arr <= minutes);
   if (prev && next?.stops && next.from === prev.to) {
-    return `<span class="running-pill">${icon('icon-train')}${escapeHTML(STATION_NAME[prev.to])}駅で折り返し待ち（推定）／次は ${toHHMM(next.dep)}発</span>
-      ${next.isDemo ? demoNote() : ''}`;
+    return `<span class="running-pill">${icon('icon-train')}${escapeHTML(STATION_NAME[prev.to])}駅で折り返し待ち（推定）／次は ${toHHMM(next.dep)}発</span>`;
   }
   const nextText = next ? `次の運行：${toHHMM(next.dep)} ${STATION_NAME[next.from]}発` : '本日の運行は終了しました';
   return `<span class="running-pill running-pill--idle">いまは走行していません</span>
-    <span class="muted">${escapeHTML(nextText)}</span>${next?.isDemo ? demoNote() : ''}`;
+    <span class="muted">${escapeHTML(nextText)}</span>`;
 }
 
 export function renderToday(ctx) {
@@ -57,8 +51,8 @@ export function renderToday(ctx) {
     });
   }
   if (day.note) lines.push(`<p class="today__line muted">${escapeHTML(day.note)}</p>`);
-  if (day.status === 'unknown' && runs.some((r) => r.isDemo)) {
-    lines.push(`<p class="today__line">${demoNote()} 時刻表から作った仮の運行を、地図とカレンダーに表示しています。</p>`);
+  if (day.status === 'unknown' && runs.some((r) => r.isAssumed)) {
+    lines.push('<p class="today__line muted">運用が公開されていないため、時刻表から想定した運行を表示しています。</p>');
   }
   if (runs.some((r) => r.stops)) {
     lines.push(`<div class="today__row today__line">${runningLine(ctx, runs, minutes)}</div>`);
@@ -81,6 +75,7 @@ export function renderToday(ctx) {
 const SPRITE_FILE = {
   bamboo: 'A09_bamboo_grove', shop: 'A10_shopping_street', depot: 'A11_depot', harbor: 'A14_harbor',
   houses: 'A04_houses_c', factory: 'A05_factory_a', station: 'A15_station', trees: 'A07_trees_broadleaf',
+  temple: 'A16_temple', spring: 'A17_spring_pond', kofun: 'A18_kofun',
 };
 
 export function spriteURL(kind) {

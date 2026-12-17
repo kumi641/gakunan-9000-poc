@@ -3,7 +3,7 @@ import {
   STATION_NAME, STATUS, TIME_SLOTS, parseDate, formatDate, toHHMM,
   getDayInfo, getRuns, runsInSlot, escapeHTML, icon,
 } from './core.js';
-import { statusBadge, demoNote } from './sections.js';
+import { statusBadge } from './sections.js';
 
 const MIN_MONTH = '2026-12';
 const MAX_MONTH = '2027-03';
@@ -75,7 +75,7 @@ export function init(root, ctx) {
           <li>${marker('none')}<span>予定なし</span></li>
           <li>${marker('unknown')}<span>情報未確認</span></li>
         </ul>
-        ${operations?.demoMode ? `<p class="cal__demo">${demoNote('情報未確認の日の便はデモ表示です')}</p>` : ''}
+        ${operations?.assumed ? '<p class="cal-help">情報未確認の日は、時刻表から想定した便を表示しています</p>' : ''}
       </div>
       <div class="cal__backdrop" hidden></div>
       <aside class="cal__panel" aria-label="選んだ日の詳細"></aside>
@@ -172,8 +172,7 @@ export function init(root, ctx) {
         <span class="cal-run__no">${r.index}便</span>
         <span class="cal-run__time tabular">${toHHMM(r.dep)} – ${toHHMM(r.arr)}</span>
         <span class="cal-run__route">${escapeHTML(STATION_NAME[r.from])} → ${escapeHTML(STATION_NAME[r.to])}</span>
-        ${r.name && !r.isDemo ? `<span class="cal-run__name">${escapeHTML(r.name)}</span>` : ''}
-        ${r.isDemo ? demoNote() : ''}
+        ${r.name && !r.isAssumed ? `<span class="cal-run__name">${escapeHTML(r.name)}</span>` : ''}
       </button></li>`).join('')}</ul>`;
     } else if (day.status === 'unknown' && all.length === 0) {
       runsHTML = `<p class="cal-empty">${escapeHTML(STATUS.unknown.long)}</p>`;

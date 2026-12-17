@@ -1,0 +1,136 @@
+{
+ "checkedAt": "2026-12-18",
+ "note": "企業の公式サイト・公式資料で所在地を確認した工場。製品は公式の記載による。ロゴは使わない。",
+ "factories": [
+  {
+   "id": "nippon-paper-fuji",
+   "company": "日本製紙",
+   "plant": "富士工場（吉永地区）",
+   "product": "紙（家庭紙など）",
+   "address": "富士市比奈798",
+   "lat": 35.162067,
+   "lon": 138.711578,
+   "coordSource": "国土地理院 住所検索API（比奈の町丁の代表点。番地までは一致しない）",
+   "sizeM": 140,
+   "sprite": "A05_factory_a",
+   "sources": [
+    "https://www.nipponpapergroup.com/about/sales/",
+    "https://www.nipponpapergroup.com/about/sales/fuji/",
+    "https://www.nipponpapergroup.com/news/year/2022/news221028005326.html"
+   ],
+   "note": "製品は公式の工場ページに記載がなく、ニュースリリースによる。座標は町丁の代表点",
+   "nearestStationId": "hina",
+   "stationDistM": 190
+  },
+  {
+   "id": "jatco-fuji-1",
+   "company": "ジヤトコ",
+   "plant": "富士地区 第1地区",
+   "product": "自動車の変速機（CVT・AT）など（会社全体の事業内容）",
+   "address": "富士市吉原宝町1番1号",
+   "lat": 35.159306,
+   "lon": 138.69249,
+   "coordSource": "国土地理院 住所検索API（番地単位）",
+   "sizeM": 120,
+   "sprite": "A06_factory_b",
+   "sources": [
+    "https://www.jatco.co.jp/company/office/",
+    "https://www.jatco.co.jp/company/profile.html"
+   ],
+   "note": "第1地区だけの製品内容は公式に記載がないため、会社全体の事業内容を記載。駅名「ジヤトコ前」はこの工場に由来",
+   "nearestStationId": "jatco-mae",
+   "stationDistM": 280
+  },
+  {
+   "id": "koa-kogyo",
+   "company": "興亜工業",
+   "plant": "本社・工場",
+   "product": "段ボール原紙、ペーパータオル原紙など",
+   "address": "富士市比奈1286番地の2",
+   "lat": 35.164394,
+   "lon": 138.717834,
+   "coordSource": "国土地理院 住所検索API（番地単位）",
+   "sizeM": 90,
+   "sprite": "A05_factory_a",
+   "sources": [
+    "https://www.koa-kogyo.co.jp/corporate/summary/",
+    "https://www.koa-kogyo.co.jp/corporate/access/"
+   ],
+   "note": "公式のアクセス案内（岳南富士岡駅から徒歩5分）に合わせて最寄り駅を岳南富士岡とした",
+   "nearestStationId": "gakunan-fujioka"
+  },
+  {
+   "id": "marutomi-imaizumi",
+   "company": "丸富製紙",
+   "plant": "今泉工場",
+   "product": "トイレットペーパー、タオルペーパー（会社全体の製品）",
+   "address": "富士市今泉7-8-25",
+   "lat": 35.164505,
+   "lon": 138.691315,
+   "coordSource": "国土地理院 住所検索API（丁目・番・号まで一致）",
+   "sizeM": 80,
+   "sprite": "A06_factory_b",
+   "sources": [
+    "https://www.marutomi-seishi.co.jp/company/"
+   ],
+   "note": "工場ごとの製品は公式に記載がないため、会社全体の製品を記載",
+   "nearestStationId": "hon-yoshiwara",
+   "stationDistM": 310
+  },
+  {
+   "id": "ucc-fuji",
+   "company": "UCC上島珈琲",
+   "plant": "富士工場",
+   "product": "レギュラーコーヒー",
+   "address": "富士市増川51-1",
+   "lat": 35.156376,
+   "lon": 138.745255,
+   "coordSource": "国土地理院 住所検索API（番地単位）",
+   "sizeM": 90,
+   "sprite": "A06_factory_b",
+   "sources": [
+    "https://www.ucc.co.jp/company/news/2025/rel250423.html",
+    "https://www.ucc.co.jp/company/news/2026/rel260901b.html"
+   ],
+   "note": "",
+   "nearestStationId": "kamiya",
+   "stationDistM": 560
+  },
+  {
+   "id": "crecia-koyo",
+   "company": "日本製紙クレシア",
+   "plant": "興陽工場",
+   "product": "トイレットティシュー、白板紙など",
+   "address": "富士市比奈450",
+   "lat": 35.155033,
+   "lon": 138.717773,
+   "coordSource": "国土地理院 住所検索API（番地単位）",
+   "sizeM": 100,
+   "sprite": "A05_factory_a",
+   "sources": [
+    "https://www.nipponpapergroup.com/sp/about/branch/factory/crecia/koyo/"
+   ],
+   "note": "",
+   "nearestStationId": "hina",
+   "stationDistM": 810
+  },
+  {
+   "id": "marutomi-harada",
+   "company": "丸富製紙",
+   "plant": "原田工場",
+   "product": "トイレットペーパー、タオルペーパー（会社全体の製品）",
+   "address": "富士市今泉3-15-10",
+   "lat": 35.163948,
+   "lon": 138.699829,
+   "coordSource": "国土地理院 住所検索API（丁目・番・号まで一致）",
+   "sizeM": 80,
+   "sprite": "A05_factory_a",
+   "sources": [
+    "https://www.marutomi-seishi.co.jp/company/"
+   ],
+   "note": "工場ごとの製品は公式に記載がないため、会社全体の製品を記載",
+   "nearestStationId": "gakunan-harada",
+   "stationDistM": 570
+  }
+ ]
+}
