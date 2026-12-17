@@ -3,6 +3,9 @@ import {
   STATION_NAME, getDayInfo, getRuns, escapeHTML, icon, toHHMM, nowJST,
 } from './core.js';
 import { statusBadge, spriteURL, showToast } from './sections.js';
+import {
+  EVENT_TITLE, UNCONFIRMED_PREFIX, TOAST_MESSAGE, ADD_TARGETS,
+} from './calendar.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 // 地面の傾け方：空の高さ（枠の高さに対する割合）、奥行きの伸ばし方、地平線側と手前側の横の広がり
@@ -1319,10 +1322,45 @@ export function init(root, ctx) {
   });
   panel.addEventListener('click', (e) => {
     if (e.target.closest('.railmap__panel-close')) { closePanel(); return; }
+    const stationId = panel.querySelector('[data-fare]')?.dataset.station;
+    const depBtn = e.target.closest('[data-dep]');
+    if (depBtn && stationId) {
+      const min = Number(depBtn.dataset.dep);
+      const { dest } = depBtn.dataset;
+      const same = depPick && depPick.stationId === stationId && depPick.min === min && depPick.dest === dest;
+      depPick = same ? null : { stationId, min, dest };
+      depMenuOpen = false;
+      stationPanel(stationId);
+      panel.querySelector(`[data-dep="${min}"][data-dest="${dest}"]`)?.focus();
+      return;
+    }
+    if (e.target.closest('[data-dep-add]') && stationId) {
+      depMenuOpen = !depMenuOpen;
+      stationPanel(stationId);
+      panel.querySelector(depMenuOpen ? '.dep-add__item' : '[data-dep-add]')?.focus();
+      return;
+    }
+    if (e.target.closest('[data-dep-target]') && stationId) {
+      depMenuOpen = false;
+      stationPanel(stationId);
+      panel.querySelector('[data-dep-add]')?.focus();
+      ctx.toast(TOAST_MESSAGE);
+      return;
+    }
     const fareBtn = e.target.closest('[data-fare]');
     if (fareBtn) {
+      // 運賃案内へ移り、金額を見せる（大きく表示中なら元に戻してから）
       ctx.bus.emit('fare:set', { [fareBtn.dataset.fare]: fareBtn.dataset.station });
-      ctx.toast(`${STATION_NAME[fareBtn.dataset.station]}駅を運賃案内の${fareBtn.dataset.fare === 'from' ? '乗る駅' : '降りる駅'}にしました`);
+      if (frame.classList.contains('is-full')) root.querySelector('[data-act="full"]').click();
+      const section = document.getElementById('fare-section');
+      const result = section?.querySelector('.fare__result');
+      section?.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      if (result) {
+        result.focus({ preventScroll: true });
+        result.classList.remove('is-flash');
+        void result.offsetWidth; // 続けて押したときも光らせ直す
+        result.classList.add('is-flash');
+      }
     }
   });
 
@@ -1367,6 +1405,8 @@ export function init(root, ctx) {
     renderTrainPanel();
   }
 
+  let depPick = null; // 駅のパネルで選んだ発車時刻 { stationId, min, dest }
+  let depMenuOpen = false;
   function stationPanel(id) {
     const st = geo.stations.find((s) => s.id === id);
     // 行き先ごとに分け、発車時刻だけを並べる（終点に着く便は除く）
@@ -1375,21 +1415,24 @@ export function init(root, ctx) {
       .sort((a, b) => a - b);
     const groups = [['gakunan-e-o', '岳南江尾 行き'], ['yoshiwara', '吉原 行き']]
       .filter(([dest]) => dest !== id)
-      .map(([dest, label]) => ({ label, deps: depsTo(dest) }));
+      .map(([dest, label]) => ({ dest, label, deps: depsTo(dest) }));
     // 過ぎた時刻は薄く、次の発車は目立たせる
     const nowMin = jstNow().minutes;
-    const timeItem = (m, next) => {
+    // 発車時刻は押して選べる（カレンダーに追加する予定の時刻）。過ぎた時刻は選べない
+    const pick = depPick?.stationId === id ? depPick : null;
+    const timeItem = (m, next, dest) => {
       let cls = '';
       if (m < nowMin) cls = ' class="is-past"';
       else if (m === next) cls = ' class="is-next"';
-      return `<li${cls}>${toHHMM(m)}${m === next ? '<small>次</small>' : ''}</li>`;
+      const on = pick && pick.min === m && pick.dest === dest;
+      return `<li${cls}><button type="button" class="dep-time" data-dep="${m}" data-dest="${escapeHTML(dest)}" aria-pressed="${Boolean(on)}"${m < nowMin ? ' disabled' : ''}>${toHHMM(m)}${m === next ? '<small>次</small>' : ''}</button></li>`;
     };
     const groupHTML = (g) => {
       const next = g.deps.find((m) => m >= nowMin);
       return `<div class="dep-group">
         <p class="dep-group__dest">${icon('icon-direction')}${escapeHTML(g.label)}</p>
         ${g.deps.length
-    ? `<ul class="dep-group__times tabular">${g.deps.map((m) => timeItem(m, next)).join('')}</ul>`
+    ? `<ul class="dep-group__times tabular">${g.deps.map((m) => timeItem(m, next, g.dest)).join('')}</ul>`
     : '<p class="muted">なし</p>'}
       </div>`;
     };
@@ -1405,11 +1448,29 @@ export function init(root, ctx) {
       list = `<p class="muted">${runs.some((r) => !r.stops) ? '特別ダイヤのため、この駅の時刻は表示していません。' : '本日、この駅を出る9000形の運行はありません。'}</p>`;
     }
     const near = (ctx.data.spots ?? []).filter((s) => s.nearestStationId === id);
+    // カレンダーに追加（見た目だけ。登録はしない）
+    let addHTML = '';
+    if (hasTimes && !events.length) {
+      const prefix = dayInfo?.status === 'confirmed' ? '' : UNCONFIRMED_PREFIX;
+      const summary = pick ? `
+        <dl class="panel__dl dep-add__summary">
+          <dt>予定名</dt><dd>${escapeHTML(`${prefix}${EVENT_TITLE}`)}</dd>
+          <dt>日付</dt><dd>${escapeHTML(today ?? '')}</dd>
+          <dt>発車</dt><dd>${escapeHTML(`${toHHMM(pick.min)} ${st.name}駅発 ${STATION_NAME[pick.dest]}行き`)}</dd>
+        </dl>` : '<p class="muted dep-add__help">上の発車時刻を押すと、その時刻でカレンダーに追加できます</p>';
+      addHTML = `
+      <div class="dep-add">
+        ${summary}
+        <button type="button" class="btn btn--primary dep-add__btn" data-dep-add aria-haspopup="true" aria-expanded="${depMenuOpen && Boolean(pick)}"${pick ? '' : ' disabled'}>${icon('icon-calendar-add')}カレンダーに追加</button>
+        ${depMenuOpen && pick ? `<ul class="dep-add__menu">${ADD_TARGETS.map((t) => `<li><button type="button" class="dep-add__item" data-dep-target>${escapeHTML(t)}</button></li>`).join('')}</ul>` : ''}
+      </div>`;
+    }
     openPanel('station', `
       <p class="panel__kicker">駅</p>
       <h3 class="panel__title">${escapeHTML(st.name)}</h3>
       <p class="panel__label">本日この駅を出る9000形（発車時刻）</p>
       ${list}
+      ${addHTML}
       ${near.length ? `<p class="panel__label">近くの見どころ</p><p>${near.map((s) => escapeHTML(s.name)).join('、')}</p>` : ''}
       <p class="panel__label">運賃を調べる</p>
       <div class="panel__actions">
@@ -1433,7 +1494,9 @@ export function init(root, ctx) {
         <dt>最寄り駅</dt><dd>${escapeHTML(STATION_NAME[spot.nearestStationId] ?? '')}駅</dd>
         <dt>行き方</dt><dd>${escapeHTML(spot.access)}</dd>
       </dl>
-      ${spot.url ? `<a class="btn panel__btn" href="${escapeHTML(spot.url)}" target="_blank" rel="noopener">公式情報を見る ${icon('icon-external')}</a>` : ''}`);
+      ${spot.caution ? `<p class="panel__note">${escapeHTML(spot.caution)}</p>` : ''}
+      ${spot.url ? `<a class="btn panel__btn" href="${escapeHTML(spot.url)}" target="_blank" rel="noopener">公式情報を見る ${icon('icon-external')}</a>`
+    : `<p class="panel__note">${(spot.sources ?? []).map((u, i) => `<a href="${escapeHTML(u)}" target="_blank" rel="noopener">出典${i + 1}</a>`).join('　')}</p>`}`);
   }
 
   function factoryPanel(id) {

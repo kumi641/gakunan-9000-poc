@@ -86,7 +86,7 @@ export function init(root, ctx) {
               <button type="button" class="btn" data-fare-type="${id}" aria-pressed="${id === state.type}">${label}</button>`).join('')}
           </div>
         </div>
-        <div class="fare__result card" aria-live="polite"></div>
+        <div class="fare__result card" aria-live="polite" tabindex="-1"></div>
       </div>
       <div class="fare__notes muted"></div>
     </div>`;
@@ -115,10 +115,16 @@ export function init(root, ctx) {
     btn.addEventListener('click', () => { state.type = btn.dataset.fareType; render(); });
   });
 
-  // 地図などから駅が選ばれたとき。渡された側だけを更新し、スクロールはしない
+  // 地図などから駅が選ばれたとき。渡された側を更新し、もう片方が同じ駅なら反対側の終点にする
+  const otherEnd = (id) => (id === DEFAULT_TO ? DEFAULT_FROM : DEFAULT_TO);
   ctx.bus.on('fare:set', ({ from, to } = {}) => {
     if (stationIds.includes(from)) { state.from = from; fromSelect.value = from; }
     if (stationIds.includes(to)) { state.to = to; toSelect.value = to; }
+    if (state.from === state.to) {
+      if (stationIds.includes(from)) state.to = otherEnd(from); else state.from = otherEnd(to);
+      fromSelect.value = state.from;
+      toSelect.value = state.to;
+    }
     render();
   });
 

@@ -371,3 +371,22 @@ body.has-full-map { overflow: hidden; }
   .sea-glint { animation: none; opacity: 0.5; }
   .station.is-stopped .station__ring { opacity: 0.8; transform: scale(1.6); }
 }
+
+/* 駅のパネル：発車時刻を選んで、カレンダーに追加（見た目だけ） */
+.dep-time {
+  font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px;
+  padding: 2px 4px; min-height: 32px; display: inline-flex; align-items: baseline; gap: 3px; cursor: pointer;
+}
+.dep-time:hover:not([disabled]) { border-color: var(--c-rule); background: #fff; }
+.dep-time[aria-pressed="true"] { background: var(--c-teal); color: #fff; border-color: var(--c-teal); }
+.dep-time[disabled] { cursor: default; }
+.dep-add { position: relative; margin-top: 10px; padding: 10px; border: 1px dashed var(--c-rule); border-radius: var(--radius); background: #FFFDF7; }
+.dep-add__help { margin: 0 0 8px; font-size: 0.82rem; }
+.dep-add__summary { margin: 0 0 8px; }
+.dep-add__btn { width: 100%; }
+.dep-add__menu {
+  list-style: none; margin: 6px 0 0; padding: 4px; background: #fff;
+  border: 1px solid var(--c-rule); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(38, 58, 64, 0.14);
+}
+.dep-add__item { width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; background: transparent; border: 0; border-radius: 4px; cursor: pointer; font-weight: 700; color: var(--c-teal); }
+.dep-add__item:hover { background: #F5EFE2; }

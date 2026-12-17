@@ -42,3 +42,9 @@
 
 .fare__controls { border-top: 3px solid var(--k-green); }
 .fare__result { border-top: 3px solid var(--k-green); background: var(--k-bg-soft); }
+
+/* 地図から移ってきたとき、結果をひと目で分かるように光らせる */
+.fare__result:focus { outline: none; }
+.fare__result.is-flash { animation: fare-flash 1.6s ease-out; }
+@keyframes fare-flash { 0% { box-shadow: 0 0 0 4px rgba(214, 172, 85, 0.9); } 100% { box-shadow: 0 0 0 4px rgba(214, 172, 85, 0); } }
+@media (prefers-reduced-motion: reduce) { .fare__result.is-flash { animation: none; outline: 3px solid var(--c-gold); } }

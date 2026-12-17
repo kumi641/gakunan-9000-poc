@@ -155,5 +155,26 @@
   "sprite": "kofun",
   "photo": null,
   "note": "岳南電車の公式の駅案内に徒歩時間の記載がないため、駅からの直線距離をもとにした目安（確認日 2026-12-18）。2025-11-01から一般公開。座標は会場の所在地で、古墳の地番と同じかは未確認"
+ },
+ {
+  "id": "fuji-dream-studio-501",
+  "name": "フジドリームスタジオ501",
+  "lat": 35.1617,
+  "lon": 138.7138,
+  "coordSource": "地図サイト（NAVITIME 35.161691,138.713889／Yahoo!地図 35.16170246,138.71379133／MapFan 35.1616783,138.7138762）。公式の座標は未確認。所在地 富士市比奈666-1",
+  "nearestStationId": "hina",
+  "access": "比奈駅の駅舎内",
+  "description": "比奈駅の駅舎（もとの駅事務室）にある鉄道模型の店。Nゲージの走行用レイアウトがあり、厚紙で作るジオラマやペーパーキットも手がける。比奈駅のホームを模した模型なども扱っている（2015年の開業時の記事による）。",
+  "url": null,
+  "sources": [
+   "http://www.fuji-news.net/data/report/life/201511/0000003740.html",
+   "https://map.yahoo.co.jp/v3/place/f8VDWrKInPQ",
+   "https://www.navitime.co.jp/poi?spot=00011-050973415",
+   "https://www.mocomoco-tetsutabi.com/entry/hina-station"
+  ],
+  "sprite": "station",
+  "photo": null,
+  "note": "営業日・営業時間・定休日は情報源によって異なり未確認のため、来店前に店へ確認するよう案内する。現在の取扱商品は未確認。公式サイト（運営元 μprojects）は本文を確認できていない。確認日 2026-12-18",
+  "caution": "営業日・営業時間は情報源によって異なります。お出かけ前にお店へご確認ください。"
  }
 ]

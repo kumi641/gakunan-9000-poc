@@ -12,11 +12,11 @@ const MAX_DATE = '2027-03-31';
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 const SHEET_QUERY = '(max-width: 759px)';
 const TRAIN_MODEL = '9000形';
-const EVENT_TITLE = '岳南電車9000形に乗車';
-const UNCONFIRMED_PREFIX = '【運行未確定】';
+export const EVENT_TITLE = '岳南電車9000形に乗車';
+export const UNCONFIRMED_PREFIX = '【運行未確定】';
 const OFFICIAL_URL = 'https://www.gakutetsu.jp/';
-const TOAST_MESSAGE = 'PoCのため、カレンダーへの登録処理はまだ実装していません';
-const ADD_TARGETS = ['Googleカレンダー', 'Appleカレンダー', 'Outlook など（ICS）'];
+export const TOAST_MESSAGE = 'PoCのため、カレンダーへの登録処理はまだ実装していません';
+export const ADD_TARGETS = ['Googleカレンダー', 'Appleカレンダー', 'Outlook など（ICS）'];
 const FULL_LINE = `${STATION_NAME.yoshiwara}〜${STATION_NAME['gakunan-e-o']}（全線）`;
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
