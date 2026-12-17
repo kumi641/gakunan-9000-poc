@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="52" viewBox="0 0 160 52"
+     stroke="#4A3426" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The gangway and cab reach opposite edges about the pivot (80,26). -->
+  <path fill="#263A40" d="M.875 17H7V35H.875Z"/>
+  <path stroke="#B9BBB6" stroke-width="1.25" d="M3.25 18.5V33.5"/>
+  <path fill="#E8571E" d="M5.5 1H143Q159.125 1 159.125 17V35Q159.125 51 143 51H5.5Z"/>
+
+  <!-- The white belt wraps around both shoulders and dips below the cab windows. -->
+  <path fill="#FFF7E8" stroke="none"
+        d="M6.375 8H141Q149 8 150 14Q151 21 156 26Q151 31 150 38Q149 44 141 44H6.375
+           V40H141Q145.5 40 146 37Q147 30 151 26Q147 22 146 15Q145.5 12 141 12H6.375Z"/>
+
+  <g fill="#3C5A63" stroke="none">
+    <g id="side-windows">
+      <rect x="14" y="15" width="8" height="3.25" rx="1"/>
+      <rect x="33" y="15" width="10" height="3.25" rx="1"/>
+      <rect x="46" y="15" width="10" height="3.25" rx="1"/>
+      <rect x="66" y="15" width="8" height="3.25" rx="1"/>
+      <rect x="84" y="15" width="10" height="3.25" rx="1"/>
+      <rect x="97" y="15" width="10" height="3.25" rx="1"/>
+      <rect x="118" y="15" width="8" height="3.25" rx="1"/>
+    </g>
+    <use href="#side-windows" transform="translate(0 52) scale(1 -1)"/>
+  </g>
+
+  <path fill="#B9BBB6" stroke-width="1.25" d="M10 22H123Q127 22 127 26T123 30H10Z"/>
+  <g fill="#4A3426" stroke="none">
+    <circle cx="27" cy="26" r="1.6"/>
+    <circle cx="55" cy="26" r="1.6"/>
+    <circle cx="83" cy="26" r="1.6"/>
+    <circle cx="111" cy="26" r="1.6"/>
+  </g>
+
+  <g fill="#3C5A63" stroke-width="1.25">
+    <path d="M136 14H140Q143 14 143.5 17L144 20H136Z"/>
+    <rect x="137" y="22.5" width="8" height="7" rx="1.5"/>
+    <path d="M136 38H140Q143 38 143.5 35L144 32H136Z"/>
+  </g>
+  <g fill="#FFF7E8" stroke-width="1.25">
+    <circle cx="132" cy="23" r="2.25"/>
+    <circle cx="132" cy="29" r="2.25"/>
+  </g>
+</svg>

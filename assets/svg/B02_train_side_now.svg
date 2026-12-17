@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" width="640" height="140"
+     fill="none" stroke="#4A3426" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- Two leaves share a sill and a central seam. The livery runs through them. -->
+    <g id="door">
+      <rect x="0" y="36" width="32" height="58" rx="2.5"/>
+      <path d="M16 36V94"/>
+      <g fill="#3C5A63" stroke-width="1.5">
+        <rect x="3.5" y="42" width="9" height="21" rx="2"/>
+        <rect x="19.5" y="42" width="9" height="21" rx="2"/>
+      </g>
+      <path d="M1 94H31" stroke="#9A9C98" stroke-width="2"/>
+    </g>
+
+    <g id="sash" fill="#3C5A63">
+      <rect x="0" y="40" width="27" height="24" rx="3"/>
+      <path d="M13.5 40V64" stroke-width="1.5"/>
+    </g>
+    <g id="bay">
+      <use href="#sash"/>
+      <use href="#sash" x="30"/>
+    </g>
+
+    <g id="wheel">
+      <circle r="10" fill="#263A40"/>
+      <circle r="6.5" fill="#99978F"/>
+    </g>
+    <g id="bogie">
+      <use href="#wheel" x="-15" y="109"/>
+      <use href="#wheel" x="15" y="109"/>
+      <path fill="#3C5A63" d="M-24 98H24L21 108Q20 111 16 111H-16Q-20 111-21 108Z"/>
+      <path fill="#9A9C98" d="M-9 101H9L6 108H-6Z"/>
+      <circle cx="-15" cy="108" r="3.5" fill="#99978F"/>
+      <circle cx="15" cy="108" r="3.5" fill="#99978F"/>
+    </g>
+
+    <g id="car">
+      <!-- Undercarriage and two bogies -->
+      <rect x="15" y="93" width="297" height="9" rx="2" fill="#263A40"/>
+      <path fill="#9A9C98" d="M11 97H30L27 111H18Q15 111 14 108Z"/>
+      <use href="#bogie" x="55"/>
+      <use href="#bogie" x="269"/>
+      <g fill="#9A9C98">
+        <rect x="91" y="101" width="44" height="11" rx="2"/>
+        <rect x="140" y="101" width="55" height="14" rx="2"/>
+        <rect x="200" y="101" width="32" height="10" rx="2"/>
+      </g>
+      <path d="M113 102V111M167.5 102V114" stroke-width="1.5"/>
+
+      <!-- Low roof, rounded cab at the outside end, flat gangway end -->
+      <path fill="#9A9C98" d="M14 33Q16 19 34 19H302Q313 19 314 30V33Z"/>
+      <path fill="#E8571E" d="M11 91V44Q11 29 27 29H312Q315 29 315 32V96Q315 98 313 98H17Q11 98 11 91Z"/>
+      <path fill="#FFF7E8" stroke="none" d="M12 70H314V79H12Z"/>
+      <path fill="#4A3426" fill-opacity=".13" stroke="none" d="M12 91H314V97H18Q12 97 12 91Z"/>
+
+      <!-- Cab glazing and single crew door -->
+      <path fill="#3C5A63" d="M11 45Q11 40 15 40H22Q24 40 24 42V62Q24 64 22 64H11Z"/>
+      <rect x="28" y="36" width="18" height="58" rx="2.5"/>
+      <rect x="31.5" y="41" width="11" height="23" rx="2" fill="#3C5A63" stroke-width="1.5"/>
+      <path d="M31.5 83H35" stroke-width="1.5"/>
+
+      <!-- Three pairs of passenger doors -->
+      <use href="#door" x="52"/>
+      <use href="#bay" x="89"/>
+      <use href="#door" x="151"/>
+      <use href="#bay" x="188"/>
+      <use href="#door" x="250"/>
+      <use href="#sash" transform="translate(287 0) scale(.85 1)"/>
+    </g>
+  </defs>
+
+  <path d="M4 120H636"/>
+  <rect x="311" y="39" width="18" height="53" rx="2" fill="#263A40"/>
+  <path d="M318 42V89M322 42V89" stroke="#99978F" stroke-width="1.5"/>
+  <path d="M309 101H331" stroke-width="4"/>
+  <use href="#car"/>
+  <use href="#car" transform="translate(640 0) scale(-1 1)"/>
+</svg>

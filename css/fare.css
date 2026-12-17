@@ -1,0 +1,41 @@
+/* 運賃案内。色は base.css の変数のみ使う */
+
+.fare { display: grid; gap: 16px; }
+
+.fare__body { display: grid; gap: 16px; }
+@media (min-width: 760px) {
+  .fare__body { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.fare__controls { padding: 16px; display: grid; gap: 14px; }
+
+.fare__stations {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px;
+}
+.fare__field { display: grid; gap: 4px; min-width: 0; }
+.fare__field label { font-size: 0.85rem; font-weight: 700; color: var(--c-teal); }
+.fare__select {
+  width: 100%; min-height: 44px; padding: 8px 10px;
+  font: inherit; color: var(--c-ink);
+  background: #fff; border: 1.5px solid var(--c-rule); border-radius: var(--radius);
+}
+.fare__swap { min-width: 44px; padding: 10px; font-size: 1.2rem; }
+
+.fare__types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fare__types .btn { width: 100%; }
+.fare__types .btn[aria-pressed="true"] { background: var(--c-teal); color: #fff; border-color: var(--c-teal); }
+
+.fare__result { padding: 16px; min-height: 160px; }
+.fare__amount {
+  margin: 0; font-family: var(--font-serif); font-size: clamp(2.4rem, 10vw, 3.2rem);
+  font-weight: 900; line-height: 1.1; color: var(--c-orange); font-variant-numeric: tabular-nums;
+}
+.fare__meta { margin: 4px 0 0; font-weight: 700; color: var(--c-teal); }
+.fare__km { margin: 8px 0 0; font-size: 0.95rem; }
+.fare__km-source { margin: 2px 0 0; font-size: 0.75rem; color: var(--c-muted); }
+.fare__child-rule { margin: 12px 0 0; font-size: 0.78rem; color: var(--c-muted); }
+.fare__same { margin: 0; font-weight: 700; color: var(--c-teal); }
+
+.fare__notes { font-size: 0.85rem; display: grid; gap: 6px; }
+.fare__notes p { margin: 0; }
+.fare__notes a { color: var(--c-teal); }
