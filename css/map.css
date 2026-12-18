@@ -187,8 +187,21 @@ body.has-full-map { overflow: hidden; }
 }
 
 /* 走っている列車の位置を見つけやすくする輪 */
-.train__halo { fill: rgba(198, 83, 32, 0.16); stroke: rgba(198, 83, 32, 0.55); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: 50% 50%; }
-.train.is-moving .train__halo { opacity: 1; animation: halo-pulse 1.8s ease-out infinite; }
+.train__halo { fill: rgba(198, 83, 32, 0.16); stroke: rgba(198, 83, 32, 0.75); stroke-width: 2; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; transform-box: fill-box; transform-origin: 50% 50%; }
+.train.is-moving .train__halo { stroke-dasharray: none; animation: halo-pulse 1.8s ease-out infinite; }
+
+/* 全線表示でも場所が分かる吹き出し（列車の真上） */
+.train__pin { pointer-events: none; }
+.train__pin-box { fill: var(--c-orange); stroke: #FFF7E8; stroke-width: 1.5; filter: drop-shadow(0 2px 2px rgba(38, 58, 64, 0.35)); }
+.train__pin-tail { fill: var(--c-orange); }
+.train__pin-title { font-family: var(--font-sans); font-size: 12px; font-weight: 700; fill: #FFF; }
+.train__pin-sub { font-family: var(--font-sans); font-size: 10px; font-weight: 700; fill: #FFE6D2; }
+
+/* 停車中の駅は札をオレンジで塗り、走行中は次に着く駅の札を縁取る */
+.station.is-stopped .station__label rect { fill: var(--c-orange); stroke: var(--c-orange-deep); stroke-width: 1.5; }
+.station.is-stopped .station__label text { fill: #FFF; }
+.station.is-next .station__label rect { stroke: var(--c-orange); stroke-width: 2.5; }
+.station.is-next .station__label text { fill: var(--c-orange-deep); }
 @keyframes halo-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
 
 .railmap__compass { position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; z-index: 1; pointer-events: none; opacity: 0.9; }

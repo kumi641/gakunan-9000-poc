@@ -1,6 +1,6 @@
 import {
   STATUS, STATION_NAME, getDayInfo, getRuns, dayNotes, locateTrain, formatDate, toHHMM, escapeHTML, icon,
-} from './core.js';
+} from './core.js?v=20261218e';
 
 export function statusBadge(rawStatus, small = false) {
   const status = STATUS[rawStatus] ? rawStatus : 'alert';

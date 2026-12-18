@@ -1,5 +1,5 @@
-import { nowJST, DEBUG } from './core.js';
-import { renderToday, renderSpotList, renderDataMeta, watchSectionNav, showToast } from './sections.js';
+import { nowJST, DEBUG } from './core.js?v=20261218e';
+import { renderToday, renderSpotList, renderDataMeta, watchSectionNav, showToast } from './sections.js?v=20261218e';
 
 const DATA_FILES = ['operations', 'timetable', 'fares', 'geo', 'spots', 'factories'];
 
@@ -57,9 +57,9 @@ async function main() {
   watchSectionNav();
 
   await Promise.all([
-    initModule('./map.js', 'railmap', ctx),
-    initModule('./calendar.js', 'calendar-root', ctx),
-    initModule('./fare.js', 'fare-root', ctx),
+    initModule('./map.js?v=20261218e', 'railmap', ctx),
+    initModule('./calendar.js?v=20261218e', 'calendar-root', ctx),
+    initModule('./fare.js?v=20261218e', 'fare-root', ctx),
   ]);
 }
 

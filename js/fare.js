@@ -1,5 +1,5 @@
 // 運賃案内。運賃は data/fares.json の表から引く（計算で作らない）。
-import { STATIONS, STATION_NAME, escapeHTML } from './core.js';
+import { STATIONS, STATION_NAME, escapeHTML } from './core.js?v=20261218e';
 
 const TYPES = { adult: '大人', child: '小児' };
 const DEFAULT_FROM = 'yoshiwara';

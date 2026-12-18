@@ -2,8 +2,8 @@
 import {
   STATION_NAME, STATUS, TIME_SLOTS, parseDate, formatDate, toHHMM,
   getDayInfo, getRuns, runsInSlot, dayNotes, escapeHTML, icon,
-} from './core.js';
-import { statusBadge } from './sections.js';
+} from './core.js?v=20261218e';
+import { statusBadge } from './sections.js?v=20261218e';
 
 const MIN_MONTH = '2026-12';
 const MAX_MONTH = '2027-03';

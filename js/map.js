@@ -1,11 +1,11 @@
 // 鳥瞰絵地図。地面（地形・田畑・線路）は奥へ傾けて描き、建物・駅・列車は立てて置く。情報はパネル(HTML)で出す
 import {
   STATION_NAME, getDayInfo, getRuns, escapeHTML, icon, toHHMM, nowJST,
-} from './core.js';
-import { statusBadge, spriteURL, showToast } from './sections.js';
+} from './core.js?v=20261218e';
+import { statusBadge, spriteURL, showToast } from './sections.js?v=20261218e';
 import {
   EVENT_TITLE, TOAST_MESSAGE, ADD_TARGETS,
-} from './calendar.js';
+} from './calendar.js?v=20261218e';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 // 地面の傾け方：空の高さ（枠の高さに対する割合）、奥行きの伸ばし方、地平線側と手前側の横の広がり
@@ -50,6 +50,15 @@ const AVOID = { trackPadPx: 6, gapPx: 2, stepRatio: 0.1, minStepPx: 3, realMaxSh
 const DEFAULT_CONTENT = [0.1, 0.1, 0.9, 0.9]; // 絵の中で実際に描かれている範囲（左・上・右・下の割合）
 const WHEEL_SENSITIVITY = 0.0015; // ホイール1目盛り（約100）でおよそ1.16倍
 const BUTTON_ZOOM = 1.5;
+// 列車の目印の吹き出し：大きさ（px）と、この拡大率までははっきり出し、hideZoom で消える
+// stickyPx2：今の側を保つ重なりの差（px²）
+const PIN = { w: 76, h: 34, tail: 7, gapPx: 4, fullZoom: 2, hideZoom: 4, stickyPx2: 60 };
+const PIN_SIDES = ['above', 'below', 'right', 'left'];
+// 列車の周りの輪の最小の大きさ（px）。全線表示で列車が小さいときも見つけやすく
+const HALO_MIN = { rx: 24, ry: 13 };
+const PIN_STATE_TEXT = { moving: '走行中', stopped: '停車中', layover: '折り返し待ち' };
+// 吹き出しが重ならないようにする、地図の上に重ねた表示
+const PIN_OBSTACLES = '.railmap__estimate, .railmap__state, .railmap__cartouche, .railmap__controls';
 const TAP_MOTION_MS = 720;
 const HINT_MS = 6000; // 操作の手がかりを出しておく時間
 const FRAME_MS = 100; // 列車の位置を更新する間隔（実時間でなめらかに動かす）
@@ -259,7 +268,7 @@ export function init(root, ctx) {
             <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="legend__train" x="1.5" y="5" width="13" height="6" rx="1.5"></rect></svg>9000形（推定位置）</li>
           </ul>
         </div>
-        <p class="railmap__hint">指で左右に動かせます。2本指で拡大<br>列車や駅を押すと、くわしく表示します</p>
+        <p class="railmap__hint">指で動かせます。2本指で拡大<br>列車や駅を押すと、くわしく表示します</p>
       </div>
       <div class="railmap__controls">
         <button type="button" class="railmap__btn" data-act="follow" aria-label="列車に近づいて追いかける" aria-pressed="false">${icon('icon-train')}<span>列車</span></button>
@@ -571,6 +580,61 @@ export function init(root, ctx) {
   const trainFaces = el('g', { class: 'train__car' }, trainBody);
   const trainHit = el('ellipse', { class: 'train__hit', fill: 'transparent' }, trainBody); // 指で押しやすい当たり判定
   const sparkle = el('image', { href: 'assets/svg/B05_sparkle.svg', class: 'train__sparkle', opacity: 0 }, train);
+  // 全線表示でも場所が分かる吹き出し。画面上で同じ大きさで、列車の上か下の空いている側に出す（近づくと消える）
+  const pin = el('g', { class: 'train__pin', 'aria-hidden': 'true' }, train);
+  const pinBox = el('rect', { x: -PIN.w / 2, width: PIN.w, height: PIN.h, rx: 6, ry: 6, class: 'train__pin-box' }, pin);
+  const pinTail = el('path', { class: 'train__pin-tail' }, pin);
+  const pinTitle = el('text', { x: 0, 'text-anchor': 'middle', class: 'train__pin-title' }, pin);
+  pinTitle.textContent = '9000形';
+  const pinSub = el('text', { x: 0, 'text-anchor': 'middle', class: 'train__pin-sub' }, pin);
+  // 吹き出しの箱の左上（とがった先を原点 0,0 にしたときの位置）
+  const pinBoxAt = (side) => {
+    const { w, h, tail } = PIN;
+    if (side === 'above') return { x: -w / 2, y: -(h + tail) };
+    if (side === 'below') return { x: -w / 2, y: tail };
+    if (side === 'right') return { x: tail, y: -h / 2 };
+    return { x: -(w + tail), y: -h / 2 };
+  };
+  let pinSide = null;
+  function shapePin(side) {
+    if (pinSide === side) return;
+    pinSide = side;
+    const b = pinBoxAt(side);
+    const t = PIN.tail;
+    const base = { above: [[-t, -t - 1], [t, -t - 1]], below: [[-t, t + 1], [t, t + 1]], right: [[t + 1, -t], [t + 1, t]], left: [[-t - 1, -t], [-t - 1, t]] }[side];
+    pinBox.setAttribute('x', b.x);
+    pinBox.setAttribute('y', b.y);
+    pinTail.setAttribute('d', `M${base[0].join(' ')}L${base[1].join(' ')}L0 0Z`);
+    [pinTitle, pinSub].forEach((n) => n.setAttribute('x', b.x + PIN.w / 2));
+    pinTitle.setAttribute('y', b.y + 15);
+    pinSub.setAttribute('y', b.y + PIN.h - 6);
+  }
+  // 駅名の札・地図の上の表示・枠の外とどれだけ重なるか（画面の px²）
+  function pinCrowding(box) {
+    const area = (b) => Math.max(0, Math.min(box.right, b.right) - Math.max(box.left, b.left))
+      * Math.max(0, Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top));
+    const obstacles = [...svg.querySelectorAll('.station__label rect'), ...root.querySelectorAll(PIN_OBSTACLES)]
+      .map((n) => n.getBoundingClientRect());
+    const v = viewEl.getBoundingClientRect();
+    const outside = (box.right - box.left) * (box.bottom - box.top) - area(v);
+    return obstacles.reduce((sum, b) => sum + area(b), 0) + outside * 2;
+  }
+  // 上・下・右・左のうち、いちばん空いている側に出す（同じくらいなら上を優先）。
+  // 走っている間に左右へ行ったり来たりしないよう、今の側が少ししか負けていなければそのままにする
+  function placePin(anchors) {
+    const s = svg.getBoundingClientRect();
+    const crowd = Object.fromEntries(PIN_SIDES.map((side) => {
+      const a = anchors[side];
+      const b = pinBoxAt(side);
+      const left = s.left + a.x + b.x;
+      const top = s.top + a.y + b.y;
+      return [side, pinCrowding({ left, top, right: left + PIN.w, bottom: top + PIN.h })];
+    }));
+    const best = PIN_SIDES.reduce((m, side) => (crowd[side] < crowd[m] ? side : m));
+    const side = pinSide && crowd[pinSide] <= crowd[best] + PIN.stickyPx2 ? pinSide : best;
+    shapePin(side);
+    pin.setAttribute('transform', `translate(${anchors[side].x} ${anchors[side].y})`);
+  }
 
   // ---- 表示範囲 ----
   const fit = (() => {
@@ -663,15 +727,18 @@ export function init(root, ctx) {
     };
   }
 
-  // 全線表示より縮小しない。移動は動かせる範囲の中だけ。拡大の上限は zoomAt で決める（追いかけ中は FOLLOW.maxZoom 倍まで）
+  // 全線表示より縮小しない。横は動かせる範囲の中、縦は全線表示の範囲の中だけ（その外には何も描いていない）。
+  // 拡大の上限は zoomAt で決める（追いかけ中は FOLLOW.maxZoom 倍まで）
   function clampView() {
     const w = Math.min(Math.max(view.w, home.w / FOLLOW.maxZoom), home.w);
     const h = w * (geom.ph / geom.pw);
     const cx = view.x + view.w / 2;
     const cy = view.y + view.h / 2;
+    const top = Math.max(bounds.y, home.y);
+    const bottom = Math.min(bounds.y + bounds.h, home.y + home.h);
     view = {
       x: clampIn(cx - w / 2, bounds.x, bounds.x + bounds.w - w),
-      y: clampIn(cy - h / 2, bounds.y, bounds.y + bounds.h - h),
+      y: clampIn(cy - h / 2, top, bottom - h),
       w, h,
     };
   }
@@ -1089,7 +1156,9 @@ export function init(root, ctx) {
     if (pointers.size === 1 && grab) {
       if (follow && moved) setFollow(false);
       const now = toMap(cur.x, cur.y);
-      view.x += grab.x - now.x; // 地図は横にだけ動かす（縦に迷子にならないように）
+      // 縦の移動は clampView で全線表示の範囲に収める（迷子にならないように）
+      view.x += grab.x - now.x;
+      view.y += grab.y - now.y;
       applyView();
     } else if (pointers.size === 2 && pinch) {
       const [p1, p2] = [...pointers.values()];
@@ -1124,6 +1193,8 @@ export function init(root, ctx) {
     const keys = {
       ArrowLeft: () => { setFollow(false); view.x -= step; applyView(); },
       ArrowRight: () => { setFollow(false); view.x += step; applyView(); },
+      ArrowUp: () => { setFollow(false); view.y -= view.h * 0.1; applyView(); },
+      ArrowDown: () => { setFollow(false); view.y += view.h * 0.1; applyView(); },
       '+': () => zoomAt(1.3, center().x, center().y),
       '=': () => zoomAt(1.3, center().x, center().y),
       '-': () => zoomAt(1 / 1.3, center().x, center().y),
@@ -1216,7 +1287,11 @@ export function init(root, ctx) {
     const phase = DAY_PHASES.has(FORCE_TIME) ? FORCE_TIME : dayPhase(now.date, now.minutes);
     if (frame.dataset.time !== phase) frame.dataset.time = phase;
     const stoppedAt = state && state.kind !== 'moving' ? state.at : null;
-    stationNodes.forEach((n) => n.g.classList.toggle('is-stopped', n.st.id === stoppedAt));
+    const nextAt = state && state.kind === 'moving' ? state.to : null; // 走行中は次に着く駅
+    stationNodes.forEach((n) => {
+      n.g.classList.toggle('is-stopped', n.st.id === stoppedAt);
+      n.g.classList.toggle('is-next', n.st.id === nextAt);
+    });
     const hasTrackRuns = runs.some((r) => r.stops);
 
     let text = '';
@@ -1276,9 +1351,25 @@ export function init(root, ctx) {
     Object.entries({ cx, cy: cy - lenPx * 0.15, rx: Math.max(tPx * 0.6, 26), ry: Math.max(tPx * 0.32, 22) }).forEach(([k, v]) => trainHit.setAttribute(k, v));
     halo.setAttribute('cx', cx);
     halo.setAttribute('cy', cy);
-    halo.setAttribute('rx', tPx * 0.55);
-    halo.setAttribute('ry', tPx * 0.22);
+    const haloRx = Math.max(tPx * 0.55, HALO_MIN.rx);
+    const haloRy = Math.max(tPx * 0.22, HALO_MIN.ry);
+    halo.setAttribute('rx', haloRx);
+    halo.setAttribute('ry', haloRy);
     train.classList.toggle('is-moving', state.kind === 'moving');
+    const zoom = home.w / view.w;
+    const pinAlpha = Math.min(Math.max((PIN.hideZoom - zoom) / (PIN.hideZoom - PIN.fullZoom), 0), 1);
+    pin.setAttribute('visibility', pinAlpha > 0 ? 'visible' : 'hidden');
+    pin.setAttribute('opacity', pinAlpha.toFixed(2));
+    if (pinAlpha > 0) {
+      placePin({
+        above: { x: cx, y: Math.min(topY, cy - haloRy) - PIN.gapPx },
+        below: { x: cx, y: cy + haloRy + PIN.gapPx },
+        right: { x: cx + haloRx + PIN.gapPx, y: cy },
+        left: { x: cx - haloRx - PIN.gapPx, y: cy },
+      });
+    }
+    const pinText = PIN_STATE_TEXT[state.kind] ?? '';
+    if (pinSub.textContent !== pinText) pinSub.textContent = pinText;
     const sp = 22;
     sparkle.setAttribute('x', cx - sp / 2);
     sparkle.setAttribute('y', topY - sp);
